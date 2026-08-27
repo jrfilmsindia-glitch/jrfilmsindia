@@ -65,20 +65,28 @@ export default async function HomePage() {
   const heroVideos = featuredVideos.length > 0 ? featuredVideos : videos.slice(0, 3)
 
   // Category buckets
-  const films        = byCategory(videos, 'films')
-  const seriesAll    = byCategory(videos, 'series')
-  const series       = deduplicateSeries(seriesAll)   // one card per series on homepage
-  const shorts       = byCategory(videos, 'shorts')
-  const music        = byCategory(videos, 'songs')
-  const reels        = byCategory(videos, 'reels')
+  const films    = byCategory(videos, 'films')
+  const seriesAll = byCategory(videos, 'series')
 
-  // Trending: top by view_count
+  // Separate series by orientation, then deduplicate each group
+  const seriesLandscape = deduplicateSeries(seriesAll.filter(v => v.orientation !== 'vertical'))
+  const seriesVertical  = deduplicateSeries(seriesAll.filter(v => v.orientation === 'vertical'))
+
+  // Separate shorts/reels by orientation
+  const shortsAll     = [...byCategory(videos, 'shorts'), ...byCategory(videos, 'reels')]
+  const shortsVertical   = shortsAll.filter(v => v.orientation === 'vertical')
+  const shortsLandscape  = shortsAll.filter(v => v.orientation !== 'vertical')
+
+  const music  = byCategory(videos, 'songs')
+
+  // Trending: top by view_count (landscape only for visual consistency)
   const trending = [...videos]
+    .filter(v => v.orientation !== 'vertical')
     .sort((a, b) => (b.view_count || 0) - (a.view_count || 0))
     .slice(0, 12)
 
-  // Latest releases across all categories
-  const latestAll = latest(videos, 12)
+  // Latest releases — landscape only
+  const latestAll = latest(videos.filter(v => v.orientation !== 'vertical'), 12)
 
   return (
     <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
@@ -103,7 +111,7 @@ export default async function HomePage() {
           />
         )}
 
-        {/* Featured Films */}
+        {/* Films — landscape only */}
         {films.length > 0 && (
           <ContentRail
             title="Films"
@@ -114,35 +122,45 @@ export default async function HomePage() {
           />
         )}
 
-        {/* Series */}
-        {series.length > 0 && (
+        {/* Series — landscape */}
+        {seriesLandscape.length > 0 && (
           <ContentRail
             title="Series"
             subtitle="Multi-episode storytelling"
-            videos={series}
+            videos={seriesLandscape}
             seeAllHref="/series"
             variant="landscape"
           />
         )}
 
-        {/* Shorts */}
-        {shorts.length > 0 && (
+        {/* Series — vertical */}
+        {seriesVertical.length > 0 && (
           <ContentRail
-            title="Shorts"
+            title="Vertical Series"
+            videos={seriesVertical}
+            seeAllHref="/series"
+            variant="short"
+          />
+        )}
+
+        {/* Shorts & Reels — vertical */}
+        {shortsVertical.length > 0 && (
+          <ContentRail
+            title="Shorts & Reels"
             subtitle="Quick stories, big impact"
-            videos={shorts}
+            videos={shortsVertical}
             seeAllHref="/shorts"
             variant="short"
           />
         )}
 
-        {/* Reels */}
-        {reels.length > 0 && (
+        {/* Shorts — landscape (if any) */}
+        {shortsLandscape.length > 0 && (
           <ContentRail
-            title="Reels"
-            videos={reels}
-            seeAllHref="/explore"
-            variant="short"
+            title="Short Films"
+            videos={shortsLandscape}
+            seeAllHref="/shorts"
+            variant="landscape"
           />
         )}
 

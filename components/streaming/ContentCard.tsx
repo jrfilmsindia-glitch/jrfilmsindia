@@ -65,21 +65,21 @@ function Thumbnail({ src, alt, category, priority }: { src?: string | null; alt:
 
   if (!src || error) {
     const gradients: Record<string, string> = {
-      films: 'from-violet-900 via-purple-900 to-slate-900',
-      series: 'from-blue-900 via-indigo-900 to-slate-900',
-      shorts: 'from-pink-900 via-rose-900 to-slate-900',
-      songs: 'from-amber-900 via-orange-900 to-slate-900',
-      reels: 'from-rose-900 via-pink-900 to-slate-900',
+      films:  'from-violet-950 to-slate-900',
+      series: 'from-blue-950 to-slate-900',
+      shorts: 'from-pink-950 to-slate-900',
+      songs:  'from-amber-950 to-slate-900',
+      reels:  'from-rose-950 to-slate-900',
     }
     const icons: Record<string, string> = {
       films: '🎬', series: '📺', shorts: '📱', songs: '🎵', reels: '🎞️',
     }
-    const grad = gradients[category || ''] || 'from-zinc-800 via-zinc-900 to-black'
+    const grad = gradients[category || ''] || 'from-zinc-900 to-black'
     const icon = icons[category || ''] || '▶'
     return (
-      <div className={`absolute inset-0 bg-gradient-to-br ${grad} flex flex-col items-center justify-center gap-1.5`}>
-        <span className="text-3xl">{icon}</span>
-        <p className="text-white/50 text-[10px] text-center px-2 line-clamp-2">{alt}</p>
+      <div className={`absolute inset-0 bg-gradient-to-b ${grad} flex flex-col items-center justify-center gap-2`}>
+        <span className="text-2xl opacity-60">{icon}</span>
+        <p className="text-white/30 text-[10px] text-center px-3 line-clamp-2">{alt}</p>
       </div>
     )
   }
@@ -89,7 +89,7 @@ function Thumbnail({ src, alt, category, priority }: { src?: string | null; alt:
       src={src}
       alt={alt}
       fill
-      className="object-cover"
+      className="object-cover object-top"
       sizes="(max-width: 768px) 50vw, 300px"
       priority={priority}
       onError={() => setError(true)}
@@ -118,7 +118,7 @@ export default function ContentCard({ video, variant = 'landscape', simple = fal
     <div className={`flex-shrink-0 ${width} group`}>
       <Link href={`/watch/${video.id}`} className="block">
         {/* Thumbnail container */}
-        <div className={`relative ${aspect} rounded-[4px] overflow-hidden bg-zinc-900`}>
+        <div className={`relative ${aspect} rounded-[3px] overflow-hidden bg-zinc-900 transition-transform duration-200 group-hover:scale-[1.03] group-hover:ring-1 group-hover:ring-white/20`}>
           <Thumbnail src={video.thumbnail_url} alt={video.title} category={video.category} priority={priority} />
 
           {/* Hover overlay */}

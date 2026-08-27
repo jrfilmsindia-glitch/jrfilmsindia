@@ -55,14 +55,13 @@ body {
   border-radius: 4px;
 }
 
-/* ─── Card hover ─────────────────────────────────────────────────────────── */
+/* ─── Card hover — clean scale, no blur/shadow ───────────────────────────── */
 
 .card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.18s ease;
 }
 .card-hover:hover {
   transform: scale(1.04);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.7);
   z-index: 10;
   position: relative;
 }
