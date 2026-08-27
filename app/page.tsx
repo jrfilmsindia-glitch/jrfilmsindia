@@ -24,6 +24,33 @@ function latest(videos: VideoItem[], n = 12) {
   ).slice(0, n)
 }
 
+/**
+ * For the Series rail on the homepage: show one representative card per series.
+ * Uses the latest episode as the series thumbnail.
+ * For ungrouped series episodes, includes them individually.
+ */
+function deduplicateSeries(seriesVideos: VideoItem[]): VideoItem[] {
+  const seen = new Map<string, VideoItem>()
+  const standalone: VideoItem[] = []
+
+  for (const v of seriesVideos) {
+    if (v.series_name) {
+      // Keep only the first (latest) episode per series as the representative card
+      if (!seen.has(v.series_name)) {
+        // Use series_name as the display title, keep thumbnail of first episode
+        seen.set(v.series_name, {
+          ...v,
+          title: v.series_name,  // Show series name, not episode name
+        })
+      }
+    } else {
+      standalone.push(v)
+    }
+  }
+
+  return [...Array.from(seen.values()), ...standalone]
+}
+
 export default async function HomePage() {
   const { data: rawVideos } = await supabase
     .from('videos')
@@ -38,11 +65,12 @@ export default async function HomePage() {
   const heroVideos = featuredVideos.length > 0 ? featuredVideos : videos.slice(0, 3)
 
   // Category buckets
-  const films  = byCategory(videos, 'films')
-  const series = byCategory(videos, 'series')
-  const shorts = byCategory(videos, 'shorts')
-  const music  = byCategory(videos, 'songs')
-  const reels  = byCategory(videos, 'reels')
+  const films        = byCategory(videos, 'films')
+  const seriesAll    = byCategory(videos, 'series')
+  const series       = deduplicateSeries(seriesAll)   // one card per series on homepage
+  const shorts       = byCategory(videos, 'shorts')
+  const music        = byCategory(videos, 'songs')
+  const reels        = byCategory(videos, 'reels')
 
   // Trending: top by view_count
   const trending = [...videos]
