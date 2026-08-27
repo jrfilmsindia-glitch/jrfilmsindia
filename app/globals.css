@@ -105,3 +105,86 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Cinematic Typography ── */
+
+/* Display headline — for hero, section titles */
+.text-cinematic {
+  font-family: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+/* Editorial label — small allcaps above headlines */
+.text-label {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Large editorial number — for service list */
+.text-editorial-num {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-feature-settings: 'tnum';
+}
+
+/* Fluid type sizes */
+.text-fluid-xl {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-fluid-2xl {
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.text-fluid-3xl {
+  font-size: clamp(5rem, 16vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+/* ── GSAP animation helpers ── */
+
+/* Elements that GSAP will reveal — hidden by default to prevent FOUC */
+[data-gsap-reveal] {
+  opacity: 0;
+}
+
+/* ── Reduced Motion — disable all custom animations ── */
+@media (prefers-reduced-motion: reduce) {
+  [data-gsap-reveal],
+  .hero-word,
+  .animate-fade-up,
+  .animate-gradient-breathe,
+  .animate-logo-reveal,
+  .animate-flare,
+  .btn-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ── Cinematic gradient text ── */
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Horizontal scroll GPU hint ── */
+.will-change-transform {
+  will-change: transform;
+}
