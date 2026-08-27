@@ -1,10 +1,10 @@
 'use client'
-import { useState, useMemo } from 'react'
-import { useEffect } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ContentCard from '@/components/streaming/ContentCard'
-import { GridSkeleton } from '@/components/streaming/Skeletons'
+import ContentRail from '@/components/streaming/ContentRail'
+import { GridSkeleton, RailSkeleton } from '@/components/streaming/Skeletons'
 import type { VideoItem } from '@/components/streaming/ContentCard'
 
 const FILTERS = [
@@ -17,14 +17,30 @@ const FILTERS = [
 ]
 
 const SORTS = [
-  { value: 'newest', label: 'Newest' },
+  { value: 'newest',  label: 'Newest' },
   { value: 'popular', label: 'Most Viewed' },
-  { value: 'oldest', label: 'Oldest' },
+  { value: 'oldest',  label: 'Oldest' },
 ]
 
-function cardVariant(cat: string): 'landscape' | 'short' {
-  return (cat === 'shorts' || cat === 'reels') ? 'short' : 'landscape'
+function isVertical(v: VideoItem) {
+  return v.orientation === 'vertical'
 }
+
+/** One representative card per series_name */
+function deduplicateSeries(videos: VideoItem[]): VideoItem[] {
+  const seen = new Map<string, VideoItem>()
+  const standalone: VideoItem[] = []
+  for (const v of videos) {
+    if (v.series_name) {
+      if (!seen.has(v.series_name)) seen.set(v.series_name, { ...v, title: v.series_name })
+    } else {
+      standalone.push(v)
+    }
+  }
+  return [...Array.from(seen.values()), ...standalone]
+}
+
+const PER_PAGE = 24
 
 export default function ExplorePage() {
   const [videos, setVideos]   = useState<VideoItem[]>([])
@@ -32,7 +48,6 @@ export default function ExplorePage() {
   const [filter, setFilter]   = useState('all')
   const [sort, setSort]       = useState('newest')
   const [page, setPage]       = useState(1)
-  const PER_PAGE = 24
 
   useEffect(() => {
     fetch('/api/list-videos')
@@ -41,33 +56,59 @@ export default function ExplorePage() {
       .catch(() => setLoading(false))
   }, [])
 
-  const filtered = useMemo(() => {
-    let v = filter === 'all' ? videos : videos.filter(x => x.category === filter)
-    if (sort === 'newest')  v = [...v].sort((a, b) => new Date(b.created_at||0).getTime() - new Date(a.created_at||0).getTime())
-    if (sort === 'oldest')  v = [...v].sort((a, b) => new Date(a.created_at||0).getTime() - new Date(b.created_at||0).getTime())
-    if (sort === 'popular') v = [...v].sort((a, b) => (b.view_count||0) - (a.view_count||0))
+  // Sort the full video list
+  const sorted = useMemo(() => {
+    let v = [...videos]
+    if (sort === 'newest')  v.sort((a, b) => new Date(b.created_at||0).getTime() - new Date(a.created_at||0).getTime())
+    if (sort === 'oldest')  v.sort((a, b) => new Date(a.created_at||0).getTime() - new Date(b.created_at||0).getTime())
+    if (sort === 'popular') v.sort((a, b) => (b.view_count||0) - (a.view_count||0))
     return v
-  }, [videos, filter, sort])
+  }, [videos, sort])
+
+  // Category buckets (sorted)
+  const films         = useMemo(() => sorted.filter(v => v.category === 'films'), [sorted])
+  const seriesAll     = useMemo(() => sorted.filter(v => v.category === 'series'), [sorted])
+  const seriesUniq    = useMemo(() => deduplicateSeries(seriesAll), [seriesAll])
+  const shortsVertical = useMemo(() => sorted.filter(v => (v.category === 'shorts' || v.category === 'reels') && isVertical(v)), [sorted])
+  const shortsLandscape = useMemo(() => sorted.filter(v => v.category === 'shorts' && !isVertical(v)), [sorted])
+  const music         = useMemo(() => sorted.filter(v => v.category === 'songs'), [sorted])
+  const reels         = useMemo(() => sorted.filter(v => v.category === 'reels' && isVertical(v)), [sorted])
+
+  // Filtered grid view (for specific category)
+  const filtered = useMemo(() => {
+    if (filter === 'all') return []
+    return sorted.filter(v => v.category === filter)
+  }, [sorted, filter])
 
   const paginated = filtered.slice(0, page * PER_PAGE)
   const hasMore   = paginated.length < filtered.length
 
+  // Pick grid variant based on active filter
+  function gridVariant(): 'landscape' | 'short' {
+    if (filter === 'shorts' || filter === 'reels') return 'short'
+    return 'landscape'
+  }
+
+  const totalForFilter = filter === 'all'
+    ? videos.length
+    : videos.filter(v => v.category === filter).length
+
   return (
     <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
       <Navbar />
-      <div className="pt-20 px-4 md:px-10 pb-12">
 
-        {/* Header */}
-        <div className="mb-6 pt-4">
-          <h1 className="text-white text-3xl md:text-4xl font-bold">Explore</h1>
+      <div className="pt-20 pb-12">
+
+        {/* ── Header ── */}
+        <div className="px-4 md:px-10 mb-6 pt-4">
+          <h1 className="text-white text-2xl md:text-4xl font-bold">Explore</h1>
           <p className="text-zinc-500 text-sm mt-1">
-            {loading ? '…' : `${filtered.length} title${filtered.length !== 1 ? 's' : ''}`}
+            {loading ? '…' : `${totalForFilter} title${totalForFilter !== 1 ? 's' : ''}`}
           </p>
         </div>
 
-        {/* Filters + Sort */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-8">
-          {/* Category filter */}
+        {/* ── Filters + Sort ── */}
+        <div className="flex items-center justify-between gap-3 px-4 md:px-10 mb-8 flex-wrap">
           <div className="flex gap-1.5 flex-wrap">
             {FILTERS.map(f => (
               <button
@@ -83,57 +124,156 @@ export default function ExplorePage() {
               </button>
             ))}
           </div>
-
-          {/* Sort */}
-          <div className="sm:ml-auto">
-            <select
-              value={sort}
-              onChange={e => { setSort(e.target.value); setPage(1) }}
-              className="bg-zinc-800 border border-white/10 text-zinc-300 text-sm rounded-lg px-3 py-1.5 outline-none focus:border-violet-500 transition-colors"
-            >
-              {SORTS.map(s => (
-                <option key={s.value} value={s.value}>{s.label}</option>
-              ))}
-            </select>
-          </div>
+          <select
+            value={sort}
+            onChange={e => { setSort(e.target.value); setPage(1) }}
+            className="bg-zinc-900 border border-white/10 text-zinc-300 text-sm rounded-lg px-3 py-1.5 outline-none focus:border-violet-500 transition-colors"
+          >
+            {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
+          </select>
         </div>
 
-        {/* Grid */}
-        {loading ? (
-          <GridSkeleton count={24} />
-        ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 text-center">
-            <p className="text-zinc-500 text-lg font-medium">Nothing here yet</p>
-            <p className="text-zinc-600 text-sm mt-1">Try a different filter</p>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-4">
-              {paginated.map(video => (
-                <ContentCard
-                  key={video.id}
-                  video={video}
-                  variant={cardVariant(video.category || '')}
-                  simple
-                />
-              ))}
+        {/* ── ALL view: categorised sections ── */}
+        {filter === 'all' && (
+          loading ? (
+            <div className="space-y-8">
+              <RailSkeleton variant="landscape" count={6} />
+              <RailSkeleton variant="landscape" count={6} />
+              <RailSkeleton variant="short"     count={8} />
             </div>
+          ) : (
+            <div className="space-y-2">
 
-            {/* Load more */}
-            {hasMore && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  onClick={() => setPage(p => p + 1)}
-                  className="px-8 py-3 bg-white/8 hover:bg-white/15 text-white text-sm font-medium rounded-lg transition-colors duration-150"
-                >
-                  Load More
-                </button>
-              </div>
+              {films.length > 0 && (
+                <section>
+                  <div className="px-4 md:px-10 mb-1">
+                    <SectionHeader title="Films" count={films.length} />
+                  </div>
+                  <div className="px-4 md:px-10">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                      {films.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {seriesUniq.length > 0 && (
+                <section className="pt-6">
+                  <div className="px-4 md:px-10 mb-1">
+                    <SectionHeader title="Series" count={seriesUniq.length} />
+                  </div>
+                  <ContentRail videos={seriesUniq.filter(v => !isVertical(v))} variant="landscape" />
+                  {seriesUniq.filter(isVertical).length > 0 && (
+                    <ContentRail videos={seriesUniq.filter(isVertical)} variant="short" />
+                  )}
+                </section>
+              )}
+
+              {shortsVertical.length > 0 && (
+                <section className="pt-6">
+                  <div className="px-4 md:px-10 mb-1">
+                    <SectionHeader title="Shorts & Reels" count={shortsVertical.length + reels.length} />
+                  </div>
+                  <ContentRail videos={shortsVertical} variant="short" />
+                </section>
+              )}
+
+              {shortsLandscape.length > 0 && (
+                <section className="pt-4">
+                  <div className="px-4 md:px-10 mb-1">
+                    <SectionHeader title="Short Films" count={shortsLandscape.length} />
+                  </div>
+                  <div className="px-4 md:px-10">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                      {shortsLandscape.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {music.length > 0 && (
+                <section className="pt-6">
+                  <div className="px-4 md:px-10 mb-1">
+                    <SectionHeader title="Music Videos" count={music.length} />
+                  </div>
+                  <div className="px-4 md:px-10">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                      {music.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {videos.length === 0 && (
+                <EmptyState />
+              )}
+            </div>
+          )
+        )}
+
+        {/* ── FILTERED view: single category grid ── */}
+        {filter !== 'all' && (
+          <div className="px-4 md:px-10">
+            {loading ? (
+              <GridSkeleton count={24} />
+            ) : filtered.length === 0 ? (
+              <EmptyState />
+            ) : (
+              <>
+                <div className={`grid gap-3 ${
+                  gridVariant() === 'short'
+                    ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
+                    : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+                }`}>
+                  {paginated.map(video => (
+                    <ContentCard
+                      key={video.id}
+                      video={video}
+                      variant={gridVariant()}
+                      simple
+                    />
+                  ))}
+                </div>
+                {hasMore && (
+                  <div className="mt-10 flex justify-center">
+                    <button
+                      onClick={() => setPage(p => p + 1)}
+                      className="px-8 py-3 bg-white/8 hover:bg-white/15 text-white text-sm font-medium rounded-lg transition-colors"
+                    >
+                      Load More
+                    </button>
+                  </div>
+                )}
+              </>
             )}
-          </>
+          </div>
         )}
       </div>
+
       <Footer />
     </main>
+  )
+}
+
+function SectionHeader({ title, count }: { title: string; count: number }) {
+  return (
+    <div className="flex items-baseline gap-2 mb-3">
+      <h2 className="text-white text-lg font-bold">{title}</h2>
+      <span className="text-zinc-600 text-sm">{count}</span>
+    </div>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center py-24 text-center px-4">
+      <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8 text-zinc-600">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V6.375m0 0A1.125 1.125 0 013.375 5.25h17.25c.621 0 1.125.504 1.125 1.125M3.375 6.375h17.25M21 6.375v12M21 18.375c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125M21 18.375V6.375" />
+        </svg>
+      </div>
+      <p className="text-zinc-400 text-base font-medium">Nothing here yet</p>
+      <p className="text-zinc-600 text-sm mt-1">Content will appear here once added</p>
+    </div>
   )
 }

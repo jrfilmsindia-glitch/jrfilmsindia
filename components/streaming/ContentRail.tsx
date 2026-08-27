@@ -10,7 +10,7 @@ import ContentCard, { VideoItem } from './ContentCard'
 type CardVariant = 'landscape' | 'poster' | 'short' | 'music'
 
 interface ContentRailProps {
-  title: string
+  title?: string
   subtitle?: string
   videos: VideoItem[]
   seeAllHref?: string
@@ -100,24 +100,26 @@ export default function ContentRail({
 
   return (
     <section className="py-2 md:py-3">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 md:px-10 mb-3">
-        <div>
-          <h2 className="text-white text-base md:text-lg font-bold tracking-tight">{title}</h2>
-          {subtitle && <p className="text-zinc-500 text-xs mt-0.5">{subtitle}</p>}
+      {/* Header — only shown when title is provided */}
+      {title && (
+        <div className="flex items-center justify-between px-4 md:px-10 mb-3">
+          <div>
+            <h2 className="text-white text-base md:text-lg font-bold tracking-tight">{title}</h2>
+            {subtitle && <p className="text-zinc-500 text-xs mt-0.5">{subtitle}</p>}
+          </div>
+          {seeAllHref && !loading && (
+            <Link
+              href={seeAllHref}
+              className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors duration-150 flex items-center gap-1 group"
+            >
+              See all
+              <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3 group-hover:translate-x-0.5 transition-transform">
+                <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
+              </svg>
+            </Link>
+          )}
         </div>
-        {seeAllHref && !loading && (
-          <Link
-            href={seeAllHref}
-            className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors duration-150 flex items-center gap-1 group"
-          >
-            See all
-            <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3 group-hover:translate-x-0.5 transition-transform">
-              <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
-            </svg>
-          </Link>
-        )}
-      </div>
+      )}
 
       {/* Rail */}
       <div className="relative group/rail">
