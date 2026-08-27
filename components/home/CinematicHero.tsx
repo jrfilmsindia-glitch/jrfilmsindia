@@ -2,10 +2,17 @@
 /**
  * CinematicHero — full-screen opening hero.
  * Animation: pure CSS @keyframes (no GSAP, no ticker dependency).
- * Background scale + text staggered reveal, all guaranteed to play.
+ * Background scale + text staggered reveal.
+ *
+ * Resilience:
+ * - Starts with CSS animation (fast path — runs immediately in foreground tabs)
+ * - useEffect adds 'hero-animate' class so animations start when tab is active
+ * - visibilitychange listener: if page starts hidden, fires animations when tab focused
+ * - 2s fallback: forcibly shows all hero elements (opacity: 1) if nothing else worked
  */
 import Link from 'next/link'
 import Image from 'next/image'
+import { useEffect, useRef } from 'react'
 
 interface HeroVideo {
   thumbnail_url: string
@@ -18,8 +25,56 @@ interface CinematicHeroProps {
 }
 
 export default function CinematicHero({ featured }: CinematicHeroProps) {
+  const heroRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const hero = heroRef.current
+    if (!hero) return
+
+    // Respect reduced motion — immediately show everything
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hero.classList.add('hero-animate')
+      // Force all animated children visible
+      hero.querySelectorAll<HTMLElement>('[class*="-anim"]').forEach(el => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+        el.style.animation = 'none'
+      })
+      return
+    }
+
+    const startAnimations = () => {
+      hero.classList.add('hero-animate')
+    }
+
+    // If visible, start immediately (one rAF to ensure styles are resolved)
+    if (document.visibilityState === 'visible') {
+      requestAnimationFrame(startAnimations)
+    } else {
+      // Tab is hidden — wait for it to become visible
+      const onVisible = () => {
+        if (document.visibilityState === 'visible') {
+          startAnimations()
+          document.removeEventListener('visibilitychange', onVisible)
+        }
+      }
+      document.addEventListener('visibilitychange', onVisible)
+    }
+
+    // Absolute fallback: force hero content visible after 2s regardless
+    const fallback = setTimeout(() => {
+      if (!hero) return
+      hero.querySelectorAll<HTMLElement>('[class*="-anim"]').forEach(el => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+      })
+    }, 2000)
+
+    return () => clearTimeout(fallback)
+  }, [])
+
   return (
-    <div className="relative min-h-screen flex items-end pb-20 md:pb-28 overflow-hidden">
+    <div ref={heroRef} className="relative min-h-screen flex items-end pb-20 md:pb-28 overflow-hidden">
       {/* Background image — CSS scale animation */}
       <div className="absolute inset-0 hero-bg-anim">
         {featured?.thumbnail_url ? (
