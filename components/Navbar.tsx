@@ -13,6 +13,11 @@ const NAV_LINKS = [
   { href: '/explore', label: 'Explore' },
 ]
 
+const MORE_LINKS = [
+  { href: '/about', label: 'About' },
+  { href: '/team',  label: 'Team' },
+]
+
 export default function Navbar() {
   const router   = useRouter()
   const pathname = usePathname()
@@ -196,6 +201,21 @@ export default function Navbar() {
               <Link href="/watchlist" className="flex items-center py-2.5 px-2 rounded-lg text-sm text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
                 My List
               </Link>
+            </div>
+
+            {/* About + Team */}
+            <div className="mt-1 pt-2 border-t border-white/[0.06]">
+              {MORE_LINKS.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center py-2.5 px-2 rounded-lg text-sm transition-colors ${
+                    isActive(href) ? 'text-white bg-white/8' : 'text-zinc-500 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  {label}
+                </Link>
+              ))}
             </div>
 
             {/* CTA */}
