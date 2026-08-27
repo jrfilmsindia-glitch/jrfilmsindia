@@ -166,7 +166,7 @@ export default async function Home() {
       <Navbar />
 
       {/* ── BUSINESS HERO ── */}
-      <div className="relative min-h-[85vh] md:min-h-[90vh] flex items-end pb-8 md:pb-16">
+      <div className="relative min-h-[90vh] md:min-h-[95vh] flex items-end pb-14 md:pb-24">
         {/* Background: featured video thumbnail */}
         {featured?.thumbnail_url && (
           <Image
