@@ -1,6 +1,8 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY || 'placeholder')
+}
 
 const FROM = 'JR Films India <onboarding@resend.dev>'
 const REPLY_TO = 'jrftunetalkies@gmail.com'
@@ -85,7 +87,7 @@ export async function sendAdminInquiryNotification(inquiry: {
 </html>
 `
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM,
     to: recipientEmail,
     replyTo: inquiry.email,
@@ -133,7 +135,7 @@ export async function sendCustomerAcknowledgement(to: string, name: string, inqu
 </html>
 `
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: FROM,
     to,
     replyTo: REPLY_TO,
