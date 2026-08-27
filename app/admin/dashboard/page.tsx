@@ -160,6 +160,12 @@ export default function Dashboard() {
             View Site
           </a>
           <a
+            href="/admin/inquiries"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-700 hover:bg-green-600 text-white text-sm font-medium transition-colors border border-green-600"
+          >
+            📥 Inquiries
+          </a>
+          <a
             href="/portfolio"
             target="_blank"
             className="bg-purple-500 text-black font-bold px-5 py-2.5 rounded-lg hover:bg-purple-400 transition text-sm"

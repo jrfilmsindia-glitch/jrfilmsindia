@@ -13,56 +13,37 @@ const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL as string, pr
 export const revalidate = 0
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000
-
 function isNew(createdAt: string) {
   return Date.now() - new Date(createdAt).getTime() < SEVEN_DAYS_MS
 }
 
-function CardSkeleton() {
-  return (
-    <div className="flex-shrink-0 w-[160px] md:w-[220px] animate-pulse">
-      <div className="aspect-video bg-white/5 rounded-xl" />
-      <div className="h-2.5 bg-white/5 rounded mt-2 w-3/4" />
-    </div>
-  )
-}
-
-function LandscapeRow({ title, videos, seeAllHref, accent }: { title: string, videos: any[], seeAllHref?: string, accent: 'purple' | 'pink' }) {
+function LandscapeRow({ title, videos, seeAllHref, accent }: { title: string; videos: any[]; seeAllHref?: string; accent: 'purple' | 'pink' }) {
   if (!videos.length) return null
   const ringColor = accent === 'purple' ? 'group-hover:ring-purple-500/60' : 'group-hover:ring-pink-500/60'
   const textColor = accent === 'purple' ? 'text-purple-400' : 'text-pink-400'
-
   return (
     <div className="px-6 md:px-12 py-3">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-white text-base font-semibold tracking-tight">{title}</h2>
         {seeAllHref && (
           <Link href={seeAllHref} className={`${textColor} text-xs font-medium hover:underline flex items-center gap-1`}>
-            See all
-            <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
+            See all <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
           </Link>
         )}
       </div>
       <div className="flex gap-2.5 md:gap-3 overflow-x-auto scrollbar-hide pb-2">
-        {videos.map((video) => (
+        {videos.map(video => (
           <Link key={video.id} href={`/watch/${video.id}`} className={`group flex-shrink-0 ${video.orientation === 'vertical' ? 'w-[90px] md:w-[120px]' : 'w-[160px] md:w-[220px]'}`}>
             <div className={`relative ${video.orientation === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'} bg-[#1a1020] rounded-xl overflow-hidden ring-1 ring-white/5 group-hover:ring-2 ${ringColor} transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-xl group-hover:shadow-black/60`}>
-              <VideoThumbnail src={video.thumbnail_url} alt={video.title} fill sizes="(max-width: 768px) 160px, 220px" category={video.category} />
-              {/* NEW badge */}
+              <VideoThumbnail src={video.thumbnail_url} alt={video.title} fill sizes="220px" category={video.category} />
               {video.created_at && isNew(video.created_at) && (
-                <div className="absolute top-1.5 left-1.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md tracking-wide uppercase">
-                  New
-                </div>
+                <div className="absolute top-1.5 left-1.5 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md tracking-wide uppercase">New</div>
               )}
-              {/* Hover overlay */}
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-200 flex items-center justify-center">
                 <div className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 scale-75 group-hover:scale-100 shadow-lg">
-                  <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 text-black ml-0.5">
-                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-                  </svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5 text-black ml-0.5"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                 </div>
               </div>
-              {/* View count */}
               {video.view_count > 0 && (
                 <div className="absolute top-1.5 right-1.5 bg-black/70 backdrop-blur-sm text-white text-[9px] font-medium px-1.5 py-0.5 rounded-md">
                   {video.view_count >= 1000 ? `${(video.view_count / 1000).toFixed(1)}k` : video.view_count} views
@@ -77,31 +58,26 @@ function LandscapeRow({ title, videos, seeAllHref, accent }: { title: string, vi
   )
 }
 
-function VerticalRow({ title, videos, seeAllHref, episodeCount }: { title: string, videos: any[], seeAllHref?: string, episodeCount?: number }) {
+function VerticalRow({ title, videos, seeAllHref }: { title: string; videos: any[]; seeAllHref?: string }) {
   if (!videos.length) return null
   return (
     <div className="px-6 md:px-12 py-3">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-white text-base font-semibold tracking-tight">{title}</h2>
-        {episodeCount
-          ? <span className="text-pink-400 text-xs font-medium">{episodeCount} episodes</span>
-          : seeAllHref ? (
-            <Link href={seeAllHref} className="text-pink-400 text-xs font-medium hover:underline flex items-center gap-1">
-              See all
-              <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
-            </Link>
-          ) : null}
+        {seeAllHref && (
+          <Link href={seeAllHref} className="text-pink-400 text-xs font-medium hover:underline flex items-center gap-1">
+            See all <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
+          </Link>
+        )}
       </div>
       <div className="flex gap-2 md:gap-2.5 overflow-x-auto scrollbar-hide pb-2">
-        {videos.map((video) => (
+        {videos.map(video => (
           <Link key={video.id} href={`/watch/${video.id}`} className="group flex-shrink-0 w-[105px] md:w-[140px]">
             <div className="relative aspect-[9/16] bg-[#1f1318] rounded-xl overflow-hidden ring-1 ring-white/5 group-hover:ring-2 group-hover:ring-pink-500/60 transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-xl group-hover:shadow-black/60">
-              <VideoThumbnail src={video.thumbnail_url} alt={video.title} fill sizes="(max-width: 768px) 105px, 140px" category={video.category} />
+              <VideoThumbnail src={video.thumbnail_url} alt={video.title} fill sizes="140px" category={video.category} />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-200 flex items-center justify-center">
                 <div className="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 scale-75 group-hover:scale-100">
-                  <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-black ml-0.5">
-                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-                  </svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-black ml-0.5"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                 </div>
               </div>
             </div>
@@ -112,24 +88,22 @@ function VerticalRow({ title, videos, seeAllHref, episodeCount }: { title: strin
   )
 }
 
-function SeriesPosterRow({ seriesList, accent }: { seriesList: { name: string, episodes: any[] }[], accent: 'purple' | 'pink' }) {
+function SeriesPosterRow({ seriesList, accent }: { seriesList: { name: string; episodes: any[] }[]; accent: 'purple' | 'pink' }) {
   if (!seriesList.length) return null
   const ringColor = accent === 'purple' ? 'group-hover:ring-purple-500/60' : 'group-hover:ring-pink-500/60'
   const gradientColor = accent === 'purple' ? 'from-purple-900/90' : 'from-pink-900/90'
   const textColor = accent === 'purple' ? 'text-purple-300' : 'text-pink-300'
   const textAccent = accent === 'purple' ? 'text-purple-400' : 'text-pink-400'
-
   return (
     <div className="px-6 md:px-12 py-3">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-white text-base font-semibold tracking-tight">Series</h2>
         <Link href="/series" className={`${textAccent} text-xs font-medium hover:underline flex items-center gap-1`}>
-          See all
-          <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
+          See all <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3"><path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/></svg>
         </Link>
       </div>
       <div className="flex gap-2.5 md:gap-3 overflow-x-auto scrollbar-hide pb-2">
-        {seriesList.map((s) => {
+        {seriesList.map(s => {
           const firstEp = s.episodes[0]
           const vertical = accent === 'pink'
           return (
@@ -141,12 +115,9 @@ function SeriesPosterRow({ seriesList, accent }: { seriesList: { name: string, e
                   <p className="text-white text-xs font-semibold truncate leading-tight">{s.name}</p>
                   <p className={`text-[10px] mt-0.5 font-medium ${textColor}`}>{s.episodes.length} ep</p>
                 </div>
-                {/* Play button */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-9 h-9 rounded-full bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 scale-75 group-hover:scale-100 shadow-lg">
-                    <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-black ml-0.5">
-                      <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-                    </svg>
+                    <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 text-black ml-0.5"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
                   </div>
                 </div>
               </div>
@@ -157,6 +128,9 @@ function SeriesPosterRow({ seriesList, accent }: { seriesList: { name: string, e
     </div>
   )
 }
+
+// Services teaser strip (static — fast, no extra DB call)
+const SERVICE_PILLS = ['Brand Films', 'Corporate Videos', 'Reels & Short-Form', 'Music Videos', 'Social Media Content', 'End-to-End Production']
 
 export default async function Home() {
   const { data: videos } = await supabase
@@ -179,74 +153,92 @@ export default async function Home() {
     seriesGroups[key].push(ep)
   })
 
-  const cinemaSeries: { name: string, episodes: any[] }[] = []
-  const reelsSeries: { name: string, episodes: any[] }[] = []
-
+  const cinemaSeries: { name: string; episodes: any[] }[] = []
+  const reelsSeries: { name: string; episodes: any[] }[] = []
   Object.entries(seriesGroups).forEach(([name, episodes]) => {
     const sorted = episodes.sort((a, b) => (a.episode_number || 0) - (b.episode_number || 0))
-    if (sorted[0]?.orientation === 'vertical') {
-      reelsSeries.push({ name, episodes: sorted })
-    } else {
-      cinemaSeries.push({ name, episodes: sorted })
-    }
+    if (sorted[0]?.orientation === 'vertical') reelsSeries.push({ name, episodes: sorted })
+    else cinemaSeries.push({ name, episodes: sorted })
   })
 
-  const featuredTitle = featured ? featured.title.split('|')[0].trim() : ''
-
   return (
-    <main className="min-h-screen bg-[#0a0710]" data-pdf-capture="homepage">
+    <main className="min-h-screen bg-[#0a0710]">
       <Navbar />
 
-      {featured && (
-        <div className="relative h-[60vh] md:h-[78vh] flex items-end pb-8 md:pb-12">
-          {featured.thumbnail_url && (
-            <Image
-              src={featured.thumbnail_url}
-              alt={featured.title}
-              fill
-              className="object-cover object-top md:object-center"
-              priority
-              sizes="100vw"
-            />
-          )}
-          {/* Breathing gradient overlay */}
-          <div className="absolute inset-0 animate-gradient-breathe bg-gradient-to-br from-purple-900/30 via-[#0a0710]/60 to-pink-900/20 bg-[length:300%_300%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0710] via-[#0a0710]/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0710]/80 via-[#0a0710]/20 to-transparent" />
-          <div className="relative z-10 px-4 md:px-12 max-w-2xl w-full">
-            <p className="text-purple-400 text-[10px] md:text-xs font-medium uppercase tracking-[0.15em] mb-2 md:mb-3 animate-fade-up" style={{ animationDelay: '0.1s', opacity: 0, animationFillMode: 'forwards' }}>Featured Film</p>
-            <h1 className="text-white text-2xl md:text-5xl font-bold mb-2 md:mb-4 leading-tight">
-              {featuredTitle.split(' ').map((word: string, i: number) => (
-                <span
-                  key={i}
-                  className="hero-word"
-                  style={{ animationDelay: `${0.2 + i * 0.08}s`, animationFillMode: 'forwards' }}
-                >
-                  {word}{' '}
-                </span>
-              ))}
-            </h1>
-            <p className="hidden md:block text-gray-300 text-sm md:text-base mb-7 line-clamp-2 max-w-xl animate-fade-up" style={{ animationDelay: '0.55s', opacity: 0, animationFillMode: 'forwards' }}>{featured.description}</p>
-            <div className="flex gap-2 md:gap-3 animate-fade-up" style={{ animationDelay: '0.5s', opacity: 0, animationFillMode: 'forwards' }}>
-              <Link href={"/watch/" + featured.id} className="btn-shimmer inline-flex items-center gap-2 bg-white text-black font-bold px-5 md:px-7 py-2.5 md:py-3 rounded-xl hover:bg-gray-100 transition-all duration-150 text-sm shadow-lg shadow-black/30">
-                <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 ml-0.5">
-                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
-                </svg>
-                Watch Now
-              </Link>
-              <Link href={"/watch/" + featured.id} className="inline-flex items-center gap-2 bg-white/10 text-white font-semibold px-5 md:px-7 py-2.5 md:py-3 rounded-xl hover:bg-white/20 transition-all duration-150 text-sm backdrop-blur-sm border border-white/10">
-                <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
-                  <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clipRule="evenodd" />
-                </svg>
-                More Info
-              </Link>
-            </div>
+      {/* ── BUSINESS HERO ── */}
+      <div className="relative min-h-[85vh] md:min-h-[90vh] flex items-end pb-8 md:pb-16">
+        {/* Background: featured video thumbnail */}
+        {featured?.thumbnail_url && (
+          <Image
+            src={featured.thumbnail_url}
+            alt="JR Films India"
+            fill
+            className="object-cover object-top md:object-center"
+            priority
+            sizes="100vw"
+          />
+        )}
+        {/* Cinematic overlays */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-950/50 via-[#0a0710]/70 to-[#0a0710]/90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0710] via-[#0a0710]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0710]/80 via-transparent to-transparent" />
+
+        {/* Content */}
+        <div className="relative z-10 px-6 md:px-12 max-w-3xl w-full pb-2">
+          {/* Company badge */}
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-4 py-1.5 mb-5 md:mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+            <span className="text-white/80 text-xs font-semibold tracking-wide">Film & Content Production House</span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-white text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none mb-4 md:mb-5">
+            JR Films
+            <span className="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">India</span>
+          </h1>
+
+          {/* Tagline */}
+          <p className="text-gray-300 text-base md:text-xl font-light mb-6 md:mb-8 max-w-xl leading-relaxed">
+            Stories that connect. Content that makes an impact.
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="flex flex-wrap gap-3 mb-8 md:mb-10">
+            <Link
+              href="/start-a-project"
+              className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold px-6 md:px-8 py-3 md:py-3.5 rounded-xl transition-all duration-150 text-sm md:text-base shadow-xl shadow-purple-900/50"
+            >
+              Start a Project
+              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
+                <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
+              </svg>
+            </Link>
+            <Link
+              href="/our-work"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 md:px-8 py-3 md:py-3.5 rounded-xl transition-all duration-150 text-sm md:text-base backdrop-blur-sm border border-white/15"
+            >
+              View Our Work
+            </Link>
+          </div>
+
+          {/* Services pills */}
+          <div className="flex flex-wrap gap-2">
+            {SERVICE_PILLS.map(s => (
+              <span key={s} className="text-xs text-gray-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
+                {s}
+              </span>
+            ))}
           </div>
         </div>
-      )}
+      </div>
 
+      {/* ── SOCIAL STATS ── */}
       <FadeInSection><SocialStats /></FadeInSection>
+
+      {/* ── RECENTLY WATCHED ── */}
       <RecentlyWatched />
+
+      {/* ── CONTENT ROWS (existing platform) ── */}
       <div className="pt-8 pb-2">
         <FadeInSection delay={0}>
           <div className="px-6 md:px-12 mb-1">
@@ -271,6 +263,31 @@ export default async function Home() {
         <FadeInSection delay={60}><SeriesPosterRow seriesList={reelsSeries} accent="pink" /></FadeInSection>
         <FadeInSection delay={120}><VerticalRow title="Shorts" videos={shorts} seeAllHref="/shorts" /></FadeInSection>
       </div>
+
+      {/* ── WORK WITH US CTA STRIP ── */}
+      <FadeInSection>
+        <section className="mx-6 md:mx-12 mb-16 rounded-2xl overflow-hidden relative">
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-900/80 via-purple-800/60 to-pink-900/60" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(124,58,237,0.3),transparent)]" />
+          <div className="relative z-10 px-8 md:px-12 py-10 md:py-14 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <p className="text-purple-300 text-xs font-bold tracking-[0.2em] uppercase mb-2">Work With Us</p>
+              <h2 className="text-white text-2xl md:text-3xl font-extrabold mb-2">Have a project in mind?</h2>
+              <p className="text-gray-300 text-sm max-w-lg">
+                We produce films, branded content, corporate videos, music videos and social media content. Tell us about your vision.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+              <Link href="/start-a-project" className="bg-white text-purple-900 font-bold px-6 py-3 rounded-xl hover:bg-purple-50 transition text-sm whitespace-nowrap shadow-lg">
+                Start a Project
+              </Link>
+              <Link href="/services" className="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-xl transition text-sm whitespace-nowrap border border-white/20">
+                Our Services
+              </Link>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
 
       <Footer />
     </main>
