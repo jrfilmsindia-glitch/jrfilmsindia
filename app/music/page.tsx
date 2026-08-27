@@ -17,7 +17,7 @@ export default async function MusicPage() {
     .from('videos')
     .select('*')
     .eq('category', 'songs')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .order('created_at', { ascending: false })
 
   return (

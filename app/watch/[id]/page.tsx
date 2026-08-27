@@ -103,7 +103,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
     .from('videos')
     .select('id, title, thumbnail_url, view_count, category, orientation')
     .eq('category', video.category)
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .neq('id', video.id)
     .order('view_count', { ascending: false })
     .limit(6)

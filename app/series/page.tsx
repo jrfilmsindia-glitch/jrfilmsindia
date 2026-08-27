@@ -12,7 +12,7 @@ export default async function SeriesPage() {
     .from('videos')
     .select('*')
     .eq('category', 'series')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .order('episode_number', { ascending: true })
 
   const groups: Record<string, any[]> = {}

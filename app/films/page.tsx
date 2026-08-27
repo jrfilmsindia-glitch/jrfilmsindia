@@ -20,7 +20,7 @@ export default async function FilmsPage() {
     .from('videos')
     .select('*')
     .eq('category', 'films')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .order('created_at', { ascending: false })
 
   return (

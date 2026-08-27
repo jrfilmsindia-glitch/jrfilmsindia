@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { data: videos } = await supabase
     .from('videos')
     .select('id, created_at')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
 
   const base = 'https://jrfilmsindia.com'
   const staticPages = [

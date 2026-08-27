@@ -28,7 +28,7 @@ export default async function HomePage() {
   const { data: rawVideos } = await supabase
     .from('videos')
     .select('*')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .order('created_at', { ascending: false })
 
   const videos: VideoItem[] = rawVideos || []

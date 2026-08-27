@@ -28,7 +28,7 @@ export async function GET(req: Request) {
   const { data, error } = await supabase
     .from('videos')
     .select('*')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .or(`title.ilike.%${q}%,series_name.ilike.%${q}%,description.ilike.%${q}%`)
     .order('created_at', { ascending: false })
 
