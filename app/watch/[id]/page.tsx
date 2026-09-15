@@ -115,8 +115,28 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
   const categoryLabel = CAT_LABEL[video.category] || video.category
   const cleanTitle    = (video.title || '').split('|')[0].trim()
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: cleanTitle,
+    description: video.description || `Watch ${cleanTitle} on JR Films India.`,
+    thumbnailUrl: video.thumbnail_url || '',
+    uploadDate: video.created_at || new Date().toISOString(),
+    contentUrl: `https://www.youtube.com/watch?v=${video.youtube_id}`,
+    embedUrl: `https://www.youtube.com/embed/${video.youtube_id}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'JR Films India',
+      url: 'https://www.jrfilmsindia.com',
+    },
+  }
+
   return (
     <main className="min-h-screen bg-[#0a0a0f] relative overflow-hidden pb-mobile-nav">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Ambient background — blurred thumbnail */}
       {video.thumbnail_url && (
         <div className="fixed inset-0 z-0 pointer-events-none select-none">

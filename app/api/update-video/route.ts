@@ -14,6 +14,7 @@ const UpdateVideoSchema = z.object({
   episode_number: z.number().int().positive().nullable().optional(),
   orientation: z.enum(['landscape', 'vertical']).optional(),
   thumbnail_url: z.string().url().nullable().optional(),
+  visibility: z.enum(['public', 'private', 'draft']).nullable().optional(),
 })
 
 const DeleteVideoSchema = z.object({
@@ -33,7 +34,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
   }
 
-  const { id, title, description, category, featured, series_name, episode_number, orientation, thumbnail_url } = parsed.data
+  const { id, title, description, category, featured, series_name, episode_number, orientation, thumbnail_url, visibility } = parsed.data
 
   const updateData: Record<string, unknown> = {}
   if (title !== undefined) updateData.title = title
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
   if (episode_number !== undefined) updateData.episode_number = episode_number
   if (orientation !== undefined) updateData.orientation = orientation
   if (thumbnail_url !== undefined) updateData.thumbnail_url = thumbnail_url
+  if (visibility !== undefined) updateData.visibility = visibility
 
   const { data, error } = await supabase
     .from('videos')

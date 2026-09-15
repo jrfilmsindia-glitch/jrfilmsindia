@@ -86,6 +86,20 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
+            <span className="w-px h-4 bg-white/10 mx-1" />
+            {MORE_LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={`px-3 py-2 rounded-md text-[13px] font-medium transition-colors duration-150 ${
+                  isActive(href)
+                    ? 'text-white'
+                    : 'text-zinc-500 hover:text-white'
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
 
           {/* Spacer */}
