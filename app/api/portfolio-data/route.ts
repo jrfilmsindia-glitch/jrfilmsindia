@@ -7,7 +7,7 @@ export async function GET() {
   const { data: videos, error } = await supabase
     .from('videos')
     .select('*')
-    .eq('visibility', 'public')
+    .or('visibility.eq.public,visibility.is.null')
     .order('category', { ascending: true })
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })

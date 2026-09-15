@@ -19,7 +19,7 @@ const categoryLabels: Record<string, string> = {
 }
 
 export default async function PortfolioPDFPage() {
-  const { data: videos } = await supabase.from('videos').select('*').eq('visibility', 'public')
+  const { data: videos } = await supabase.from('videos').select('*').or('visibility.eq.public,visibility.is.null')
 
   const totalViews = videos?.reduce((sum, v) => sum + (v.view_count || 0), 0) || 0
   const totalVideos = videos?.length || 0

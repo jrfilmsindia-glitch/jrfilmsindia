@@ -106,7 +106,7 @@ export default function StartAProjectPage() {
             </div>
             <p className="text-gray-500 text-sm mb-8">A confirmation has been sent to your email.</p>
             <div className="flex gap-3 justify-center">
-              <Link href="/our-work" className="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-6 py-3 rounded-xl transition text-sm">
+              <Link href="/explore" className="bg-purple-600 hover:bg-purple-500 text-white font-semibold px-6 py-3 rounded-xl transition text-sm">
                 View Our Work
               </Link>
               <Link href="/" className="bg-white/10 hover:bg-white/15 text-white font-semibold px-6 py-3 rounded-xl transition text-sm">

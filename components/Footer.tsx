@@ -45,7 +45,7 @@ export default function Footer() {
                 {([
                   ['/start-a-project', 'Start a Project'],
                   ['/services', 'Our Services'],
-                  ['/our-work', 'Our Work'],
+                  ['/explore', 'Our Work'],
                   ['/about', 'About Us'],
                   ['/team', 'Our Team'],
                   ['/contact', 'Contact'],

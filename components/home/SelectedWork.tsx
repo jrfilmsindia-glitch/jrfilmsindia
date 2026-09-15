@@ -81,7 +81,7 @@ export default function SelectedWork({ videos }: { videos: Video[] }) {
             <p className="text-label text-purple-400 mb-3">Selected Work</p>
             <h2 className="text-cinematic text-white text-fluid-xl">Our Projects</h2>
           </div>
-          <Link href="/our-work" className="hidden md:flex items-center gap-2 text-gray-400 hover:text-white text-sm font-semibold transition-colors duration-200">
+          <Link href="/explore" className="hidden md:flex items-center gap-2 text-gray-400 hover:text-white text-sm font-semibold transition-colors duration-200">
             All projects
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
               <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
@@ -98,7 +98,7 @@ export default function SelectedWork({ videos }: { videos: Video[] }) {
         )}
 
         <div className="mt-10 md:hidden">
-          <Link href="/our-work" className="flex items-center gap-2 text-purple-400 text-sm font-semibold">
+          <Link href="/explore" className="flex items-center gap-2 text-purple-400 text-sm font-semibold">
             See all projects
             <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
               <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>

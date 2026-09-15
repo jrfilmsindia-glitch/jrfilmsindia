@@ -126,7 +126,7 @@ export default function CinematicHero({ featured }: CinematicHeroProps) {
         {/* CTAs */}
         <div className="hero-ctas-anim flex flex-wrap gap-3">
           <Link
-            href="/our-work"
+            href="/explore"
             className="inline-flex items-center gap-2 bg-white text-[#0a0710] font-bold px-6 md:px-8 py-3 md:py-3.5 rounded-xl transition-all duration-200 text-sm md:text-base hover:bg-gray-100 shadow-2xl"
           >
             View Our Work

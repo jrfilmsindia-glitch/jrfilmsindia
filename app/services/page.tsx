@@ -140,7 +140,7 @@ export default async function ServicesPage() {
               Start a Project
             </Link>
             <Link
-              href="/our-work"
+              href="/explore"
               className="inline-flex items-center justify-center gap-2 bg-white/8 hover:bg-white/12 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-200 border border-white/10"
             >
               View Our Work
