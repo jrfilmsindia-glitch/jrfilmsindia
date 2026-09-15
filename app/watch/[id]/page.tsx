@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 import VideoThumbnail from '@/components/VideoThumbnail'
 import ViewTracker from '@/components/ViewTracker'
 import ShareButton from '@/components/ShareButton'
@@ -8,6 +9,7 @@ import WatchlistButton from '@/components/WatchlistButton'
 import LikeButton from '@/components/LikeButton'
 import AutoPlayNext from '@/components/AutoPlayNext'
 import WatchPlayer from '@/components/WatchPlayer'
+import ContentCard from '@/components/streaming/ContentCard'
 import { createClient } from '@supabase/supabase-js'
 import type { Metadata } from 'next'
 
@@ -114,7 +116,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
   const cleanTitle    = (video.title || '').split('|')[0].trim()
 
   return (
-    <main className="min-h-screen bg-[#080610] relative overflow-hidden">
+    <main className="min-h-screen bg-[#0a0a0f] relative overflow-hidden pb-mobile-nav">
       {/* Ambient background — blurred thumbnail */}
       {video.thumbnail_url && (
         <div className="fixed inset-0 z-0 pointer-events-none select-none">
@@ -122,11 +124,11 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
             src={video.thumbnail_url}
             alt=""
             fill
-            className="object-cover opacity-[0.06] blur-3xl scale-110"
+            className="object-cover opacity-[0.05] blur-3xl scale-110"
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080610]/70 via-[#080610]/85 to-[#080610]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/80 via-[#0a0a0f]/90 to-[#0a0a0f]" />
         </div>
       )}
 
@@ -168,7 +170,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                 <div className="mt-5 md:mt-6">
                   {/* Category + series badge */}
                   <div className="flex items-center gap-2 mb-3 flex-wrap">
-                    <span className="inline-block bg-purple-500/15 text-purple-400 text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-purple-500/20">
+                    <span className="inline-block bg-violet-500/15 text-violet-400 text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md border border-violet-500/20">
                       {categoryLabel}
                     </span>
                     {video.series_name && (
@@ -204,7 +206,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                     {nextEpisode ? (
                       <Link
                         href={`/watch/${nextEpisode.id}`}
-                        className="flex-shrink-0 inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 md:px-5 py-2.5 rounded-full transition text-sm"
+                        className="flex-shrink-0 inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-bold px-4 md:px-5 py-2.5 rounded-full transition text-sm"
                       >
                         <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4">
                           <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
@@ -241,7 +243,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                           href={`/watch/${ep.id}`}
                           className={`flex gap-4 p-3 rounded-xl transition-all duration-150 ${
                             ep.id === video.id
-                              ? 'bg-purple-600/10 ring-1 ring-purple-500/40'
+                              ? 'bg-violet-600/10 ring-1 ring-violet-500/40'
                               : 'bg-white/[0.03] hover:bg-white/[0.06]'
                           }`}
                         >
@@ -253,7 +255,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                               sizes="128px"
                               category="series"
                             />
-                            <span className="absolute top-1 left-1 bg-purple-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                            <span className="absolute top-1 left-1 bg-violet-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                               EP {ep.episode_number}
                             </span>
                           </div>
@@ -262,7 +264,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                               {ep.title.split('|')[0].trim()}
                             </p>
                             {ep.id === video.id && (
-                              <p className="text-purple-400 text-xs mt-1.5 font-semibold">▶ Now Playing</p>
+                              <p className="text-violet-400 text-xs mt-1.5 font-semibold">▶ Now Playing</p>
                             )}
                           </div>
                         </Link>
@@ -273,7 +275,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
 
                 {/* ── PROJECT ENQUIRY CTA ── */}
                 <div className="mt-12 md:mt-16 rounded-2xl overflow-hidden relative border border-white/5">
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-950/60 via-[#0d0a18] to-[#0d0a18]" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-violet-950/60 via-[#0a0a0f] to-[#0a0a0f]" />
                   <div className="relative z-10 px-6 md:px-8 py-8 md:py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div>
                       <p className="text-purple-400 text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
@@ -290,7 +292,7 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                     <div className="flex-shrink-0">
                       <Link
                         href="/start-a-project"
-                        className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 text-sm shadow-lg shadow-purple-900/30 whitespace-nowrap"
+                        className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 text-sm shadow-lg shadow-violet-900/30 whitespace-nowrap"
                       >
                         Start a Project
                         <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
@@ -304,27 +306,17 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                 {/* Mobile related videos */}
                 {relatedVideos.length > 0 && (
                   <div className="lg:hidden mt-10">
-                    <h2 className="text-gray-400 text-[11px] font-bold uppercase tracking-widest mb-4">
+                    <h2 className="text-zinc-400 text-[11px] font-bold uppercase tracking-widest mb-4">
                       More {categoryLabel}s
                     </h2>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {relatedVideos.map((rv) => (
-                        <Link key={rv.id} href={`/watch/${rv.id}`} className="group">
-                          <div className={`relative ${rv.orientation === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'} rounded-lg overflow-hidden bg-[#1a1020]`}>
-                            <VideoThumbnail
-                              src={rv.thumbnail_url}
-                              alt={rv.title}
-                              fill
-                              sizes="200px"
-                              category={rv.category}
-                              className="object-cover group-hover:scale-105 transition-transform duration-200"
-                            />
-                          </div>
-                          <p className="text-white text-xs font-medium mt-2 line-clamp-2 group-hover:text-purple-300 transition-colors">
-                            {rv.title.split('|')[0].trim()}
-                          </p>
-                          <p className="text-gray-600 text-[11px] mt-0.5">{formatViews(rv.view_count || 0)} views</p>
-                        </Link>
+                        <ContentCard
+                          key={rv.id}
+                          video={rv}
+                          variant={rv.orientation === 'vertical' ? 'short' : 'landscape'}
+                          simple
+                        />
                       ))}
                     </div>
                   </div>
@@ -333,32 +325,32 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
 
               {/* ── RELATED SIDEBAR — desktop ── */}
               <div className="hidden lg:block w-72 xl:w-80 flex-shrink-0">
-                <h2 className="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-5">
+                <p className="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-4">
                   More {categoryLabel}s
-                </h2>
+                </p>
                 {relatedVideos.length === 0 ? (
-                  <p className="text-gray-600 text-sm">No related videos.</p>
+                  <p className="text-zinc-600 text-sm">No related videos.</p>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-3">
                     {relatedVideos.map((rv) => (
                       <Link key={rv.id} href={`/watch/${rv.id}`} className="flex gap-3 group">
-                        <div className={`relative flex-shrink-0 rounded-lg overflow-hidden bg-[#1a1020] ${
-                          rv.orientation === 'vertical' ? 'w-[54px] h-[96px]' : 'w-36 h-[76px]'
+                        <div className={`relative flex-shrink-0 rounded-[3px] overflow-hidden bg-zinc-900 ${
+                          rv.orientation === 'vertical' ? 'w-[48px] h-[86px]' : 'w-32 h-[72px]'
                         }`}>
                           <VideoThumbnail
                             src={rv.thumbnail_url}
                             alt={rv.title}
                             fill
-                            sizes="144px"
+                            sizes="128px"
                             category={rv.category}
                             className="object-cover group-hover:scale-105 transition-transform duration-200"
                           />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-white text-xs font-medium line-clamp-2 group-hover:text-purple-300 transition-colors leading-snug">
+                        <div className="flex-1 min-w-0 py-0.5">
+                          <p className="text-white text-xs font-medium line-clamp-2 group-hover:text-violet-300 transition-colors leading-snug">
                             {rv.title.split('|')[0].trim()}
                           </p>
-                          <p className="text-gray-600 text-[11px] mt-1.5">
+                          <p className="text-zinc-600 text-[11px] mt-1">
                             {formatViews(rv.view_count || 0)} views
                           </p>
                         </div>
@@ -368,13 +360,13 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
                 )}
 
                 {/* Sidebar CTA */}
-                <div className="mt-8 pt-8 border-t border-white/5">
-                  <p className="text-gray-500 text-xs leading-relaxed mb-4">
+                <div className="mt-8 pt-6 border-t border-white/[0.06]">
+                  <p className="text-zinc-500 text-xs leading-relaxed mb-3">
                     Need a video like this for your brand?
                   </p>
                   <Link
                     href="/start-a-project"
-                    className="block w-full text-center bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2.5 rounded-xl transition-all duration-200 text-sm"
+                    className="block w-full text-center bg-violet-600 hover:bg-violet-500 text-white font-semibold px-4 py-2.5 rounded-lg transition-colors text-sm"
                   >
                     Start a Project
                   </Link>
@@ -385,6 +377,8 @@ export default async function WatchPage({ params }: { params: Promise<{ id: stri
           </div>
         </div>
       </div>
+
+      <Footer />
     </main>
   )
 }

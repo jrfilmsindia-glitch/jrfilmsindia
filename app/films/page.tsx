@@ -1,66 +1,79 @@
-import Link from 'next/link'
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import ContentCard from '@/components/streaming/ContentCard'
 import { createClient } from '@supabase/supabase-js'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Films',
+  description: 'Original short films and brand films from JR Films India.',
+}
+
+export const revalidate = 60
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL as string,
   process.env.SUPABASE_SECRET_KEY as string
 )
 
-export const revalidate = 0
-
-function formatViews(count: number) {
-  if (count >= 1000000) return (count / 1000000).toFixed(1) + 'M'
-  if (count >= 1000) return (count / 1000).toFixed(1) + 'K'
-  return count.toString()
-}
-
 export default async function FilmsPage() {
-  const { data: videos } = await supabase
+  const { data } = await supabase
     .from('videos')
-    .select('*')
+    .select('id, title, thumbnail_url, category, orientation, view_count, year, duration, created_at, series_name, episode_number, featured')
     .eq('category', 'films')
     .or('visibility.eq.public,visibility.is.null')
     .order('created_at', { ascending: false })
 
+  const videos = data || []
+
   return (
-    <main className="min-h-screen bg-black">
+    <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
       <Navbar />
-      <div className="pt-24 px-6 md:px-16">
-        <div className="mb-8">
-          <h1 className="text-white text-3xl font-bold">Films</h1>
-          <p className="text-gray-400 text-sm mt-2">Original short films from JR Films India</p>
+
+      <div className="pt-20 pb-16">
+        {/* Header */}
+        <div className="px-4 md:px-10 pt-6 mb-8">
+          <p className="text-violet-400 text-[11px] font-bold tracking-[0.25em] uppercase mb-2">JR Films India</p>
+          <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mb-3">Films</h1>
+          <p className="text-zinc-500 text-sm">
+            {videos.length} title{videos.length !== 1 ? 's' : ''} · Original productions &amp; brand films
+          </p>
         </div>
-        {videos && videos.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-            {videos.map((video) => (
-              <Link key={video.id} href={`/watch/${video.id}`}>
-                <div className="group">
-                  <div className="aspect-video bg-gray-800 rounded-lg overflow-hidden hover:ring-2 ring-purple-500 transition-all duration-200">
-                    {video.thumbnail_url ? (
-                      <img
-                        src={video.thumbnail_url}
-                        alt={video.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="text-gray-600 text-xs">No thumbnail</span>
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-white text-sm mt-2 truncate font-medium">{video.title.split('|')[0].trim()}</p>
-                  <p className="text-purple-400 text-xs mt-1">{formatViews(video.view_count || 0)} views</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+
+        {/* Grid */}
+        {videos.length === 0 ? (
+          <EmptyState />
         ) : (
-          <div className="text-center py-24">
-            <p className="text-gray-500 text-lg">No films available yet.</p>
+          <div className="px-4 md:px-10">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-4">
+              {videos.map((video, i) => (
+                <ContentCard
+                  key={video.id}
+                  video={video}
+                  variant="landscape"
+                  priority={i < 6}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>
+
+      <Footer />
     </main>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center py-32 text-center px-4">
+      <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8 text-zinc-600">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V6.375m0 0A1.125 1.125 0 013.375 5.25h17.25c.621 0 1.125.504 1.125 1.125M3.375 6.375h17.25M21 6.375v12M21 18.375c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125M21 18.375V6.375" />
+        </svg>
+      </div>
+      <p className="text-zinc-400 text-base font-medium">No films yet</p>
+      <p className="text-zinc-600 text-sm mt-1">Check back soon</p>
+    </div>
   )
 }

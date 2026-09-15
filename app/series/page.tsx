@@ -1,89 +1,130 @@
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
-import VideoThumbnail from '@/components/VideoThumbnail'
+import Footer from '@/components/Footer'
+import ContentCard from '@/components/streaming/ContentCard'
+import ContentRail from '@/components/streaming/ContentRail'
 import { createClient } from '@supabase/supabase-js'
+import type { Metadata } from 'next'
 
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL as string, process.env.SUPABASE_SECRET_KEY as string)
+export const metadata: Metadata = {
+  title: 'Series',
+  description: 'Web series and episodic content from JR Films India.',
+}
 
-export const revalidate = 0
+export const revalidate = 60
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+  process.env.SUPABASE_SECRET_KEY as string
+)
 
 export default async function SeriesPage() {
-  const { data: videos } = await supabase
+  const { data } = await supabase
     .from('videos')
-    .select('*')
+    .select('id, title, thumbnail_url, category, orientation, view_count, year, duration, created_at, series_name, episode_number, featured')
     .eq('category', 'series')
     .or('visibility.eq.public,visibility.is.null')
     .order('episode_number', { ascending: true })
 
-  const groups: Record<string, any[]> = {}
-  const ungrouped: any[] = []
+  const videos = data || []
 
-  videos?.forEach((video) => {
-    if (video.series_name) {
-      if (!groups[video.series_name]) groups[video.series_name] = []
-      groups[video.series_name].push(video)
+  // Group by series_name
+  const groups = new Map<string, typeof videos>()
+  const ungrouped: typeof videos = []
+
+  for (const v of videos) {
+    if (v.series_name) {
+      if (!groups.has(v.series_name)) groups.set(v.series_name, [])
+      groups.get(v.series_name)!.push(v)
     } else {
-      ungrouped.push(video)
+      ungrouped.push(v)
     }
-  })
+  }
 
-  const seriesNames = Object.keys(groups)
+  const seriesNames = Array.from(groups.keys())
+  const totalSeries = seriesNames.length + (ungrouped.length > 0 ? 1 : 0)
 
   return (
-    <main className="min-h-screen bg-[#0a0710]">
+    <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
       <Navbar />
-      <div className="pt-24 px-6 md:px-16 pb-12">
-        <h1 className="text-white text-3xl font-bold mb-8">Series</h1>
 
-        {seriesNames.map((name) => {
-          const episodes = groups[name]
-          const isVertical = episodes[0]?.orientation === 'vertical'
-          const ringColor = isVertical ? 'ring-pink-500' : 'ring-purple-500'
-          const badgeColor = isVertical ? 'bg-pink-500 text-pink-950' : 'bg-purple-500 text-purple-950'
-          const gridCols = isVertical
-            ? "grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-3"
-            : "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
-          return (
-            <div key={name} className="mb-12">
-              <div className="flex items-baseline gap-3 mb-4">
-                <h2 className="text-white text-xl font-bold">{name}</h2>
-                <span className="text-gray-400 text-sm">{episodes.length} Episode{episodes.length > 1 ? 's' : ''}</span>
-              </div>
-              <div className={gridCols}>
-                {episodes.map((ep) => (
-                  <Link key={ep.id} href={`/watch/${ep.id}`} className="group">
-                    <div className={`${isVertical ? 'aspect-[9/16]' : 'aspect-video'} bg-gray-800 rounded-xl overflow-hidden group-hover:ring-2 ${ringColor} transition-all duration-200 relative`}>
-                      <VideoThumbnail src={ep.thumbnail_url} alt={ep.title} fill sizes="300px" category="series" className="object-cover group-hover:scale-105 transition-transform duration-200" />
-                      {ep.episode_number && (
-                        <span className={`absolute top-2 left-2 ${badgeColor} text-xs font-bold px-2 py-0.5 rounded`}>
-                          EP {ep.episode_number}
-                        </span>
-                      )}
+      <div className="pt-20 pb-16">
+        {/* Header */}
+        <div className="px-4 md:px-10 pt-6 mb-8">
+          <p className="text-violet-400 text-[11px] font-bold tracking-[0.25em] uppercase mb-2">JR Films India</p>
+          <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mb-3">Series</h1>
+          <p className="text-zinc-500 text-sm">
+            {totalSeries} series · {videos.length} episode{videos.length !== 1 ? 's' : ''}
+          </p>
+        </div>
+
+        {videos.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <div className="space-y-12">
+            {seriesNames.map((name) => {
+              const episodes = groups.get(name)!
+              const isVertical = episodes[0]?.orientation === 'vertical'
+              const variant = isVertical ? 'short' : 'landscape'
+
+              return (
+                <section key={name}>
+                  {/* Series header */}
+                  <div className="px-4 md:px-10 mb-4">
+                    <div className="flex items-baseline gap-3">
+                      <h2 className="text-white text-xl md:text-2xl font-bold">{name}</h2>
+                      <span className="text-zinc-600 text-sm">
+                        {episodes.length} Episode{episodes.length !== 1 ? 's' : ''}
+                      </span>
                     </div>
-                    {!isVertical && <p className="text-white text-sm font-medium line-clamp-2 leading-snug mt-2">{ep.title}</p>}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )
-        })}
-
-        {ungrouped.length > 0 && (
-          <div className="mb-12">
-            <h2 className="text-white text-xl font-bold mb-4">More</h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {ungrouped.map((video) => (
-                <Link key={video.id} href={`/watch/${video.id}`} className="group">
-                  <div className={`${video.orientation === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'} bg-gray-800 rounded-xl overflow-hidden group-hover:ring-2 ring-purple-500 transition-all duration-200`}>
-                    <VideoThumbnail src={video.thumbnail_url} alt={video.title} fill sizes="300px" category="series" className="object-cover group-hover:scale-105 transition-transform duration-200" />
                   </div>
-                  <p className="text-white text-sm font-medium line-clamp-2 leading-snug mt-2">{video.title}</p>
-                </Link>
-              ))}
-            </div>
+
+                  {/* Episodes rail */}
+                  <ContentRail
+                    videos={episodes.map(ep => ({
+                      ...ep,
+                      // Keep individual episode title, not series name
+                    }))}
+                    variant={variant}
+                  />
+                </section>
+              )
+            })}
+
+            {/* Ungrouped episodes */}
+            {ungrouped.length > 0 && (
+              <section>
+                <div className="px-4 md:px-10 mb-4">
+                  <h2 className="text-white text-xl font-bold">Standalone Episodes</h2>
+                </div>
+                <div className="px-4 md:px-10">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                    {ungrouped.map((v) => (
+                      <ContentCard key={v.id} video={v} variant="landscape" />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
           </div>
         )}
       </div>
+
+      <Footer />
     </main>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center py-32 text-center px-4">
+      <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8 text-zinc-600">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125z" />
+        </svg>
+      </div>
+      <p className="text-zinc-400 text-base font-medium">No series yet</p>
+      <p className="text-zinc-600 text-sm mt-1">Check back soon</p>
+    </div>
   )
 }
