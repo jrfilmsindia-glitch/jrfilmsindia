@@ -36,7 +36,7 @@ export default async function ShortsPage() {
       <div className="pt-20 pb-16">
         {/* Header */}
         <div className="px-4 md:px-10 pt-6 mb-8">
-          <p className="text-violet-400 text-[11px] font-bold tracking-[0.25em] uppercase mb-2">JR Films India</p>
+          <p className="text-label text-[#c9a84c] mb-2">Original Productions</p>
           <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight mb-3">Shorts &amp; Reels</h1>
           <p className="text-zinc-500 text-sm">
             {videos.length} title{videos.length !== 1 ? 's' : ''}

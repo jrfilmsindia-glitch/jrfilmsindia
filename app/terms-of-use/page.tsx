@@ -87,8 +87,9 @@ export default function TermsOfUsePage() {
           <section>
             <h2 className="text-white text-lg font-semibold mb-3">10. Contact Us</h2>
             <p>
-              For questions about these Terms, please contact us through our social media channels listed on our{' '}
-              <a href="/about" className="text-purple-400 hover:underline">About page</a>.
+              For questions about these Terms, please contact us at{' '}
+              <a href="mailto:jrftunetalkies@gmail.com" className="text-[#c9a84c] hover:underline">jrftunetalkies@gmail.com</a>{' '}
+              or visit our <a href="/contact" className="text-[#c9a84c] hover:underline">Contact page</a>.
             </p>
           </section>
         </div>

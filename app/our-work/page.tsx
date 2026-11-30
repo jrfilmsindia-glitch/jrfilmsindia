@@ -193,7 +193,7 @@ export default async function OurWorkPage() {
             Have a Project in Mind?
           </h2>
           <p className="text-zinc-400 text-xs md:text-sm mb-6 leading-relaxed">
-            From branded content campaigns reaching our 580K+ combined digital community to full-scale commercial film production for your business.
+            From branded content campaigns leveraging our 580K+ combined platform followers across YouTube, Instagram, and Facebook, to full-scale commercial film production for your business.
           </p>
 
           <div className="flex flex-wrap gap-3 justify-center">

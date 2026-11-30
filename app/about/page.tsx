@@ -70,7 +70,7 @@ export default function AboutPage() {
             JR Films India is a full-service film production house, digital media company, and brand collaboration partner. We undertake commercial film production, branded entertainment, web series, corporate videos, music videos, and digital video campaigns — managing every phase from creative ideation to delivery.
           </p>
           <p>
-            With an established digital presence across YouTube (100K+ subscribers), Instagram (300K+ followers), and Facebook (183K followers), JR Films connects authentic Marathi and Hindi narratives with passionate, highly engaged audiences across India.
+            With an established digital presence across YouTube (100K+ subscribers), Instagram (300K+ followers), and Facebook (183K followers), JR Films connects authentic Marathi and Hindi narratives with audiences across India.
           </p>
           <p>
             Our original productions span poignant family dramas such as <span className="text-white font-medium">Patharakha</span> and suspenseful genre series like <span className="text-white font-medium">School Ghost</span>, alongside viral short-form content and high-energy music videos.

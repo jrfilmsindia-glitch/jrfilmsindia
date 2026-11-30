@@ -73,7 +73,7 @@ export default function BrandCollaborationsPage() {
               </h2>
             </div>
             <p className="text-xs text-[#52525b] max-w-md">
-              Platform-specific subscriber and follower counts as reported by business owner.
+              Platform-specific subscriber and follower counts as reported by business owner. Figures represent total platform followers (not deduplicated unique audience reach).
             </p>
           </div>
 
@@ -152,79 +152,72 @@ export default function BrandCollaborationsPage() {
         </div>
       </section>
 
-      {/* ── 3. MARATHI & HINDI AUDIENCE OPPORTUNITY (CRISP WHITE SECTION) ── */}
+      {/* ── 3. MARATHI & HINDI REGIONAL STORYTELLING (CRISP WHITE SECTION) ── */}
       <section className="bg-white text-[#18181b] py-16 md:py-20 border-b border-[#e8e6e1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <p className="text-label-dark mb-1">Regional Commercial Advantage</p>
+              <p className="text-label-dark mb-1">Regional Focus</p>
               <h2 className="text-2xl md:text-3xl font-semibold text-[#18181b] tracking-tight mb-4 leading-tight">
-                Why Regional Storytelling<br />
-                <span className="text-gold-gradient-dark font-normal italic">Drives High Commercial Value</span>
+                Authentic Marathi &amp; Hindi<br />
+                <span className="text-gold-gradient-dark font-normal italic">Story-Driven Production</span>
               </h2>
               <p className="text-[#52525b] text-sm leading-relaxed mb-4">
-                India&apos;s digital consumption is led by regional audiences. Viewers in Maharashtra and Hindi-speaking markets deeply value content that reflects their language, daily realities, and cultural touchpoints.
+                JR Films India specializes in regional entertainment, producing original stories in Marathi and Hindi. By focusing on relatable character journeys and culturally resonant themes, our releases build authentic, organic connection with audiences across India.
               </p>
               <p className="text-[#52525b] text-xs md:text-sm leading-relaxed mb-6">
-                Unlike passive banner ads, story integration builds authentic trust. When your brand appears within our films, web series, and reels, audiences perceive the connection organically, resulting in stronger brand recall and emotional affinity.
+                For brand partners, story integration places products naturally within character narratives rather than disruptive advertisements, fostering organic brand recall.
               </p>
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
                   <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Deep Cultural Trust</h3>
-                    <p className="text-xs text-[#71717a]">Viewers establish strong emotional loyalty with regional creators and recurring ensemble casts.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Native Language Storytelling</h3>
+                    <p className="text-xs text-[#71717a]">Original scripts written by native Marathi and Hindi writers for authentic dialogue and regional resonance.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Multi-Generational Indian Co-Viewing</h3>
-                    <p className="text-xs text-[#71717a]">Our family drama narratives are co-watched by youth, parents, and family decision-makers.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Storyline-Driven Brand Integration</h3>
+                    <p className="text-xs text-[#71717a]">Natural product and brand placement woven into organic episodic scenes.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Tier 1 &amp; Tier 2 Purchasing Power</h3>
-                    <p className="text-xs text-[#71717a]">Direct exposure in Maharashtra&apos;s active consumer markets including Mumbai, Pune, Nashik, and semi-urban hubs.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Multi-Platform Distribution</h3>
+                    <p className="text-xs text-[#71717a]">Coordinated releases across YouTube long-form, Instagram reels, and Facebook video feeds.</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-2xl p-6">
-              <h3 className="text-sm font-semibold text-[#18181b] mb-5 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-[#18181b] mb-4 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#9e7f2b]" />
-                Primary Audience Market
+                Content Languages &amp; Scope
               </h3>
 
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-[#18181b]">Marathi Language Content</span>
-                    <span className="text-[#9e7f2b] font-mono text-[11px]">Primary Core</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-[#e8e6e1] rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#9e7f2b] to-[#c9a84c] rounded-full" style={{ width: '85%' }} />
-                  </div>
-                  <p className="text-[11px] text-[#71717a] mt-1">Deep penetration across urban &amp; semi-urban Maharashtra</p>
+              <div className="space-y-3 text-xs">
+                <div className="p-3 bg-white rounded-xl border border-[#e8e6e1]">
+                  <p className="font-semibold text-[#18181b] mb-1">Marathi Content</p>
+                  <p className="text-[#71717a] leading-relaxed">Original web series, drama shorts, and regional stories with core Maharashtra audience appeal.</p>
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-[#18181b]">Hindi Language Content</span>
-                    <span className="text-[#71717a] font-mono text-[11px]">Pan-India Appeal</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-[#e8e6e1] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#71717a] rounded-full" style={{ width: '65%' }} />
-                  </div>
-                  <p className="text-[11px] text-[#71717a] mt-1">Wide reach across Hindi-speaking states</p>
+                <div className="p-3 bg-white rounded-xl border border-[#e8e6e1]">
+                  <p className="font-semibold text-[#18181b] mb-1">Hindi Content</p>
+                  <p className="text-[#71717a] leading-relaxed">Episodic series, short films, and music videos designed for pan-India regional viewers.</p>
                 </div>
 
-                <div className="pt-4 border-t border-[#e8e6e1]">
-                  <p className="text-[11px] uppercase tracking-wider text-[#71717a] font-semibold mb-2">Key Formats</p>
+                <div className="p-3 bg-white rounded-xl border border-[#e8e6e1]">
+                  <p className="font-semibold text-[#18181b] mb-1">Primary Market</p>
+                  <p className="text-[#71717a] leading-relaxed">India (Maharashtra and regional Hindi-speaking consumer markets).</p>
+                </div>
+
+                <div className="pt-2 border-t border-[#e8e6e1]">
+                  <p className="text-[11px] uppercase tracking-wider text-[#71717a] font-semibold mb-2">Production Formats</p>
                   <div className="flex flex-wrap gap-1.5">
                     {['Web Series', 'Short Films', 'Vertical Shorts & Reels', 'Music Videos', 'Brand Commercials'].map(tag => (
                       <span key={tag} className="text-[11px] px-2.5 py-1 rounded bg-white border border-[#e8e6e1] text-[#18181b]">
@@ -254,8 +247,8 @@ export default function BrandCollaborationsPage() {
               {
                 icon: '📱',
                 title: 'Instagram & Facebook Promotions',
-                desc: 'Targeted promotions leveraging 480K+ combined Meta followers. Co-authored reels, promotional posts, and interactive story campaigns.',
-                points: ['Co-authored Instagram Reels', 'Facebook video campaigns', 'High-intent regional reach'],
+                desc: 'Targeted promotions across Instagram (300K+ followers) and Facebook (183K followers) — 483K total combined Meta platform followers (channel totals, not deduplicated reach).',
+                points: ['Co-authored Instagram Reels', 'Facebook video campaigns', 'Regional audience reach'],
               },
               {
                 icon: '▶️',

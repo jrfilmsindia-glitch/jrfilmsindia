@@ -110,7 +110,7 @@ export default function ContactPage() {
                 <p className="text-label text-[#c9a84c] mb-1">Advertisers &amp; Agencies</p>
                 <h3 className="text-white font-semibold text-lg mb-2">Brand Collaborations</h3>
                 <p className="text-zinc-400 text-xs leading-relaxed mb-4">
-                  Explore sponsored entertainment, product placements, and digital promotional campaigns reaching 100K+ on YouTube and 480K+ on Meta platforms.
+                  Explore sponsored entertainment, product placements, and digital promotional campaigns reaching 100K+ subscribers on YouTube and 483K+ combined followers across Instagram and Facebook.
                 </p>
               </div>
               <Link

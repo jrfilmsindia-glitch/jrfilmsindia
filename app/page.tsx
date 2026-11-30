@@ -125,7 +125,7 @@ export default async function HomePage() {
                 <span className="w-1 h-1 rounded-full bg-zinc-600" />
                 <span>Marathi &amp; Hindi Originals</span>
                 <span className="w-1 h-1 rounded-full bg-zinc-600" />
-                <span className="text-[#dfc17b] font-medium">580K+ Community</span>
+                <span className="text-[#dfc17b] font-medium">580K+ Total Platform Followers</span>
               </div>
             </div>
 
@@ -238,7 +238,7 @@ export default async function HomePage() {
               </h2>
             </div>
             <p className="text-xs text-[#52525b] max-w-md">
-              Platform-specific subscriber and follower counts as reported by business owner. Typical video releases achieve 100K–500K views.
+              Platform-specific subscriber and follower counts as reported by business owner. Typical video releases achieve 100K–500K views. Platform totals represent combined channel followers, not deduplicated unique reach.
             </p>
           </div>
 
@@ -489,8 +489,8 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { title: 'Established Digital Audience', desc: 'Direct engagement with 100K+ YouTube subscribers, 300K+ Instagram followers, and 183K Facebook followers across India.' },
-              { title: 'Marathi and Hindi Content Capabilities', desc: 'Native storytelling fluency in Marathi and Hindi, connecting authentically with high-intent regional and pan-India viewers.' },
+              { title: 'Established Digital Audience', desc: 'Direct digital reach across verified channels: 100K+ YouTube subscribers, 300K+ Instagram followers, and 183K Facebook followers across India.' },
+              { title: 'Marathi and Hindi Content Capabilities', desc: 'Native storytelling fluency in Marathi and Hindi, connecting authentically with regional and pan-India viewers.' },
               { title: 'Professional Production Expertise', desc: 'Full in-house execution capability covering script development, cinematography, direction, sound, and color finishing.' },
               { title: 'Story-Driven Brand Integration', desc: 'We weave your brand into organic character journeys and episodic narratives rather than disruptive advertisements.' },
               { title: 'Multi-Platform Distribution', desc: 'Simultaneous distribution across YouTube, Meta platforms, and dedicated digital channels for maximum visibility.' },

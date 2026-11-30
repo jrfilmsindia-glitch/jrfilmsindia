@@ -25,7 +25,7 @@ export default async function MusicPage() {
       <Navbar />
       <div className="pt-20 px-4 md:px-10 pb-12">
         <div className="mb-8 pt-4">
-          <p className="text-violet-400 text-xs font-bold tracking-widest uppercase mb-2">JR Films India</p>
+          <p className="text-label text-[#c9a84c] mb-2">Original Productions</p>
           <h1 className="text-white text-3xl md:text-5xl font-bold">Music Videos</h1>
           <p className="text-zinc-500 text-sm mt-2">{videos?.length || 0} video{videos?.length !== 1 ? 's' : ''}</p>
         </div>
