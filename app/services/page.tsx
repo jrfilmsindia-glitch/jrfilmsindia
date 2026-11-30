@@ -53,35 +53,38 @@ export default async function ServicesPage() {
   const services = dbServices?.length ? dbServices : DEFAULT_SERVICES
 
   return (
-    <main className="min-h-screen bg-[#0d0d0d] text-white">
+    <main className="min-h-screen bg-[#09090b] text-[#e4e4e7]">
       <Navbar />
 
       {/* ── HERO ── */}
-      <section className="relative pt-32 md:pt-44 pb-20 md:pb-28 px-6 md:px-12 lg:px-20 overflow-hidden bg-[#0d0d0d]">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-[#c9a84c]/5 blur-[120px] pointer-events-none" />
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-10 overflow-hidden bg-[#09090b]">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="inline-flex items-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]" />
+            <span className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#dfc17b]">
+              Full-Service Video Production
+            </span>
+          </div>
 
-        <div className="max-w-6xl mx-auto relative z-10">
-          <p className="text-label text-[#c9a84c] mb-6">Production Capabilities</p>
-          <h1 className="text-cinematic text-white text-fluid-2xl mb-8 leading-[0.95]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] mb-4">
             From Concept<br />
-            <span className="text-gold-gradient">to Screen.</span>
+            <span className="text-gold-gradient font-normal italic">to Screen.</span>
           </h1>
-          <p className="text-zinc-400 text-base md:text-lg max-w-2xl leading-relaxed mb-10">
+
+          <p className="text-zinc-300 text-xs md:text-sm max-w-xl mx-auto leading-relaxed mb-8">
             JR Films India delivers end-to-end film and video production services for brands, corporate clients, agencies, and creators across India.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+
+          <div className="flex flex-wrap gap-3 justify-center">
             <Link
               href="/start-a-project"
-              className="inline-flex items-center justify-center gap-2 btn-gold px-8 py-4 rounded-xl font-bold text-sm shadow-xl shadow-yellow-900/20"
+              className="btn-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-semibold shadow-md"
             >
               Start a Production Project
-              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
-              </svg>
             </Link>
             <Link
               href="/brand-collaborations"
-              className="inline-flex items-center justify-center gap-2 btn-outline-gold px-8 py-4 rounded-xl font-semibold text-sm"
+              className="btn-outline-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium"
             >
               Explore Brand Collaborations
             </Link>
@@ -95,41 +98,21 @@ export default async function ServicesPage() {
       <ServicesClient services={services} />
 
       {/* ── PROCESS ── */}
-      <section className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-[#0d0d0d] relative">
-        <div className="section-divider-gold absolute top-0 inset-x-0" />
+      <section className="py-16 md:py-20 px-6 md:px-10 bg-[#0e0e11] border-y border-white/[0.08]">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-14 md:mb-20">
-            <p className="text-label text-[#c9a84c] mb-3">Our Methodology</p>
-            <h2 className="text-cinematic text-white text-fluid-xl">
+          <div className="mb-10">
+            <p className="text-label text-[#c9a84c] mb-1">Our Methodology</p>
+            <h2 className="text-xl md:text-2xl font-semibold text-white tracking-tight">
               Production Process
             </h2>
           </div>
 
-          {/* Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-0">
-            {PROCESS.map((step, i) => (
-              <div key={step.num} className="relative md:pr-8">
-                {/* Connector line — desktop */}
-                {i < PROCESS.length - 1 && (
-                  <div className="hidden md:block absolute top-4 left-[2.5rem] right-0 h-px bg-gradient-to-r from-[#c9a84c]/40 to-transparent" />
-                )}
-                {/* Connector line — mobile */}
-                {i < PROCESS.length - 1 && (
-                  <div className="md:hidden absolute left-4 top-10 bottom-0 w-px bg-gradient-to-b from-[#c9a84c]/40 to-transparent" />
-                )}
-
-                <div className="flex md:flex-col gap-5 md:gap-0 pb-10 md:pb-0">
-                  {/* Number badge */}
-                  <div className="flex-shrink-0 w-9 h-9 rounded-full bg-[#c9a84c]/10 border border-[#c9a84c]/40 flex items-center justify-center relative z-10">
-                    <span className="text-[#c9a84c] text-xs font-bold font-mono">{step.num}</span>
-                  </div>
-
-                  {/* Content */}
-                  <div className="md:mt-7">
-                    <h3 className="text-white font-bold text-base mb-2">{step.title}</h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed">{step.desc}</p>
-                  </div>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            {PROCESS.map((step) => (
+              <div key={step.num} className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                <div className="text-xs font-mono font-bold text-[#c9a84c] mb-2">{step.num}</div>
+                <h3 className="text-sm font-semibold text-white mb-1.5">{step.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -137,27 +120,25 @@ export default async function ServicesPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-20 text-center overflow-hidden bg-[#111111]">
-        <div className="section-divider-gold absolute top-0 inset-x-0" />
-        <div className="max-w-2xl mx-auto relative z-10">
-          <p className="text-label text-[#c9a84c] mb-5">Have a Vision?</p>
-          <h2 className="text-cinematic text-white text-fluid-xl mb-6">
-            Let&apos;s Create<br />
-            <span className="text-gold-gradient">Your Next Film.</span>
+      <section className="py-16 md:py-24 px-6 text-center bg-[#09090b]">
+        <div className="max-w-xl mx-auto">
+          <p className="text-label text-[#c9a84c] mb-2">Have a Brief?</p>
+          <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-3">
+            Let&apos;s Create Your Next Film.
           </h2>
-          <p className="text-zinc-400 text-base mb-10 leading-relaxed">
-            Tell us about your project requirements and we will review your objectives and provide a structured production roadmap.
+          <p className="text-zinc-400 text-xs md:text-sm mb-6 leading-relaxed">
+            Tell us about your project requirements and we will review your objectives and provide a structured roadmap.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex gap-3 justify-center">
             <Link
               href="/start-a-project"
-              className="inline-flex items-center justify-center gap-2 btn-gold px-8 py-3.5 rounded-xl font-bold text-sm shadow-xl shadow-yellow-900/20"
+              className="btn-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-semibold shadow-md"
             >
               Start a Project
             </Link>
             <Link
               href="/our-work"
-              className="inline-flex items-center justify-center gap-2 btn-outline-gold px-8 py-3.5 rounded-xl font-semibold text-sm"
+              className="btn-outline-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium"
             >
               View Our Work
             </Link>

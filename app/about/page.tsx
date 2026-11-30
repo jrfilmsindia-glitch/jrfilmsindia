@@ -33,24 +33,25 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#0d0d0d] text-white">
+    <main className="min-h-screen bg-[#09090b] text-[#e4e4e7]">
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 text-center overflow-hidden bg-[#0d0d0d]">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-[#c9a84c]/5 blur-[120px] pointer-events-none" />
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 px-6 text-center overflow-hidden bg-[#09090b]">
+        <div className="max-w-3xl mx-auto relative z-10">
+          <div className="inline-flex items-center gap-2 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]" />
+            <span className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#dfc17b]">
+              About JR Films India
+            </span>
+          </div>
 
-        <div className="max-w-4xl mx-auto relative z-10">
-          <p className="text-label text-[#c9a84c] mb-6 flex items-center justify-center gap-3">
-            <span className="w-8 h-px bg-[#c9a84c]" />
-            About JR Films India
-            <span className="w-8 h-px bg-[#c9a84c]" />
-          </p>
-          <h1 className="text-cinematic text-white text-fluid-2xl mb-8 leading-[0.98]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-[1.15] mb-4">
             Creative Storytelling.<br />
-            <span className="text-gold-gradient">Production Excellence.</span>
+            <span className="text-gold-gradient font-normal italic">Production Excellence.</span>
           </h1>
-          <p className="text-zinc-400 text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
+
+          <p className="text-zinc-400 text-xs md:text-sm max-w-xl mx-auto leading-relaxed">
             A Mumbai-based film production house and digital media company bridging the gap between compelling storytelling, regional audience reach, and commercial brand growth.
           </p>
         </div>
@@ -59,12 +60,12 @@ export default function AboutPage() {
       </section>
 
       {/* Who We Are */}
-      <section className="max-w-4xl mx-auto px-6 py-20">
-        <p className="text-label text-[#c9a84c] mb-4">Who We Are</p>
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">
+      <section className="max-w-4xl mx-auto px-6 py-16">
+        <p className="text-label text-[#c9a84c] mb-2">Who We Are</p>
+        <h2 className="text-xl md:text-2xl font-semibold text-white mb-6">
           Crafting stories that move people and build lasting connections.
         </h2>
-        <div className="space-y-6 text-zinc-300 text-base md:text-lg leading-relaxed">
+        <div className="space-y-4 text-zinc-300 text-xs md:text-sm leading-relaxed">
           <p>
             JR Films India is a full-service film production house, digital media company, and brand collaboration partner. We undertake commercial film production, branded entertainment, web series, corporate videos, music videos, and digital video campaigns — managing every phase from creative ideation to delivery.
           </p>
@@ -72,54 +73,51 @@ export default function AboutPage() {
             With an established digital presence across YouTube (100K+ subscribers), Instagram (300K+ followers), and Facebook (300K+ followers), JR Films connects authentic Marathi and Hindi narratives with passionate, highly engaged audiences across India.
           </p>
           <p>
-            Our original productions span poignant family dramas such as <span className="text-white font-semibold">Patharakha</span> and suspenseful genre series like <span className="text-white font-semibold">School Ghost</span>, alongside viral short-form content and high-energy music videos. We combine deep narrative instinct with professional production standards to create memorable screen experiences.
+            Our original productions span poignant family dramas such as <span className="text-white font-medium">Patharakha</span> and suspenseful genre series like <span className="text-white font-medium">School Ghost</span>, alongside viral short-form content and high-energy music videos.
           </p>
         </div>
       </section>
 
       {/* Pillars */}
-      <section className="py-20 bg-[#111111] relative">
-        <div className="section-divider-gold absolute top-0 inset-x-0" />
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="mb-14">
-            <p className="text-label text-[#c9a84c] mb-3">Core Pillars</p>
-            <h2 className="text-cinematic text-white text-fluid-xl">How We Approach Every Project</h2>
+      <section className="py-16 bg-[#0e0e11] border-y border-white/[0.08]">
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <div className="mb-10">
+            <p className="text-label text-[#c9a84c] mb-1">Core Pillars</p>
+            <h2 className="text-xl md:text-2xl font-semibold text-white">How We Approach Every Production</h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {VALUES.map(v => (
-              <div key={v.title} className="bg-[#161616] border border-white/[0.08] rounded-2xl p-8 hover:border-[#c9a84c]/30 transition-all">
-                <div className="w-8 h-px bg-[#c9a84c] mb-4" />
-                <h3 className="text-white text-lg font-bold mb-3">{v.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{v.desc}</p>
+              <div key={v.title} className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <h3 className="text-sm font-semibold text-white mb-1.5">{v.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="section-divider-gold absolute bottom-0 inset-x-0" />
       </section>
 
       {/* Quick Connect & CTAs */}
-      <section className="py-20 px-6 max-w-4xl mx-auto text-center">
-        <p className="text-label text-[#c9a84c] mb-4">Collaborate With Us</p>
-        <h2 className="text-cinematic text-white text-3xl md:text-5xl mb-6">
+      <section className="py-16 px-6 max-w-xl mx-auto text-center">
+        <p className="text-label text-[#c9a84c] mb-2">Collaborate</p>
+        <h2 className="text-2xl md:text-3xl font-semibold text-white mb-3">
           Ready to Work Together?
         </h2>
-        <p className="text-zinc-400 text-base max-w-xl mx-auto mb-10 leading-relaxed">
+        <p className="text-zinc-400 text-xs md:text-sm mb-6 leading-relaxed">
           Whether you want to sponsor an upcoming series, commission a commercial, or partner on a digital campaign, our team is ready to collaborate.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex gap-3 justify-center">
           <Link
             href="/brand-collaborations"
-            className="btn-gold px-8 py-4 rounded-xl font-bold text-sm shadow-xl shadow-yellow-900/20"
+            className="btn-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-semibold shadow-md"
           >
             Partner With Us
           </Link>
           <Link
             href="/start-a-project"
-            className="btn-outline-gold px-8 py-4 rounded-xl font-semibold text-sm"
+            className="btn-outline-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium"
           >
-            Start a Production Project
+            Start a Project
           </Link>
         </div>
       </section>

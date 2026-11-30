@@ -16,7 +16,7 @@ const PLATFORMS = [
   { id: 'youtube', label: 'YouTube (100K+ Subscribers)' },
   { id: 'instagram', label: 'Instagram (300K+ Followers)' },
   { id: 'facebook', label: 'Facebook (300K+ Followers)' },
-  { id: 'digital_video', label: 'Dedicated Video Production' },
+  { id: 'digital_video', label: 'Custom Video Production' },
 ]
 
 const INDUSTRIES = [
@@ -118,26 +118,26 @@ export default function BrandEnquiryForm() {
 
   if (submittedId) {
     return (
-      <div className="bg-[#141414] border border-[#c9a84c]/30 rounded-3xl p-8 md:p-12 text-center max-w-2xl mx-auto shadow-2xl shadow-yellow-900/10">
-        <div className="w-16 h-16 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] flex items-center justify-center mx-auto mb-6">
-          <svg className="w-8 h-8 text-[#c9a84c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-[#121215] border border-[#c9a84c]/30 rounded-2xl p-8 text-center max-w-xl mx-auto">
+        <div className="w-12 h-12 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] flex items-center justify-center mx-auto mb-4">
+          <svg className="w-6 h-6 text-[#c9a84c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <p className="text-label text-[#c9a84c] mb-3">Enquiry Submitted</p>
-        <h3 className="text-2xl md:text-3xl font-extrabold text-white mb-4">
-          Thank you for reaching out to JR Films India.
+        <p className="text-[11px] font-mono text-[#c9a84c] uppercase tracking-wider mb-2">Enquiry Received</p>
+        <h3 className="text-xl font-semibold text-white mb-2">
+          Thank you for reaching out.
         </h3>
-        <p className="text-zinc-400 text-sm md:text-base leading-relaxed mb-6">
-          Your brand collaboration enquiry has been received by our commercial partnerships desk. Our team will review your objectives and contact you with a tailored proposal.
+        <p className="text-zinc-400 text-xs leading-relaxed mb-6">
+          Your brand collaboration enquiry has been routed to our commercial partnerships team. We will review your objectives and contact you shortly.
         </p>
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 mb-8 inline-block">
-          <p className="text-xs uppercase tracking-wider text-zinc-500 mb-1">Enquiry Reference Number</p>
-          <p className="text-xl md:text-2xl font-mono font-bold text-[#c9a84c]">{submittedId}</p>
+        <div className="bg-white/[0.03] border border-white/10 rounded-xl p-3 mb-6 inline-block">
+          <p className="text-[10px] uppercase tracking-wider text-zinc-500 mb-0.5">Reference ID</p>
+          <p className="text-lg font-mono font-bold text-[#dfc17b]">{submittedId}</p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="flex gap-3 justify-center">
           <button
             onClick={() => {
               setSubmittedId(null)
@@ -156,26 +156,19 @@ export default function BrandEnquiryForm() {
                 additional_info: '',
               })
             }}
-            className="btn-outline-gold px-6 py-3 rounded-xl text-sm font-semibold"
+            className="btn-outline-gold px-5 py-2.5 rounded-lg text-xs font-medium"
           >
             Submit Another Enquiry
           </button>
-          <a
-            href="mailto:jrftunetalkies@gmail.com"
-            className="btn-gold px-6 py-3 rounded-xl text-sm font-bold"
-          >
-            Email Partnership Desk Directly
-          </a>
         </div>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[#141414] border border-white/[0.08] rounded-3xl p-6 md:p-12 max-w-4xl mx-auto shadow-2xl">
-      {/* Honeypot field for bot protection */}
+    <form onSubmit={handleSubmit} className="bg-[#121215] border border-white/[0.08] rounded-2xl p-6 md:p-8 max-w-3xl mx-auto">
+      {/* Honeypot field */}
       <div className="hidden" aria-hidden="true">
-        <label htmlFor="bot_trap">Leave this blank</label>
         <input
           id="bot_trap"
           type="text"
@@ -186,31 +179,30 @@ export default function BrandEnquiryForm() {
         />
       </div>
 
-      <div className="mb-8 pb-6 border-b border-white/[0.06]">
-        <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+      <div className="mb-6 pb-4 border-b border-white/[0.06]">
+        <h3 className="text-base font-semibold text-white mb-1">
           Brand Partnership Enquiry Form
         </h3>
-        <p className="text-zinc-400 text-sm">
-          Please fill out the form below. Our brand strategy team will review your requirements and respond within 24 business hours.
+        <p className="text-zinc-400 text-xs">
+          Fill out the brief below and our commercial partnerships team will respond within 24 hours.
         </p>
       </div>
 
       {serverError && (
-        <div className="mb-8 p-4 rounded-xl bg-red-900/20 border border-red-500/30 text-red-300 text-sm">
+        <div className="mb-6 p-3 rounded-lg bg-red-900/20 border border-red-500/30 text-red-300 text-xs">
           {serverError}
         </div>
       )}
 
       {/* SECTION 1: Brand & Contact Info */}
-      <div className="mb-10">
-        <h4 className="text-xs font-bold tracking-[0.2em] text-[#c9a84c] uppercase mb-4 flex items-center gap-2">
-          <span className="w-5 h-5 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] text-[#c9a84c] text-[10px] flex items-center justify-center font-bold">1</span>
-          Brand &amp; Contact Details
-        </h4>
+      <div className="mb-6">
+        <p className="text-[11px] font-mono font-semibold text-[#c9a84c] uppercase tracking-wider mb-3">
+          01. Brand &amp; Contact Details
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Company / Brand Name <span className="text-[#c9a84c]">*</span>
             </label>
             <input
@@ -218,14 +210,14 @@ export default function BrandEnquiryForm() {
               required
               value={formData.company}
               onChange={e => setFormData({ ...formData, company: e.target.value })}
-              placeholder="e.g. Tata Consumer, Zepto, Regional Brand"
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.company ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              placeholder="e.g. Brand Name"
+              className={`w-full bg-[#09090b] border ${fieldErrors.company ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             />
-            {fieldErrors.company && <p className="text-xs text-red-400 mt-1">{fieldErrors.company[0]}</p>}
+            {fieldErrors.company && <p className="text-[11px] text-red-400 mt-1">{fieldErrors.company[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Contact Person <span className="text-[#c9a84c]">*</span>
             </label>
             <input
@@ -233,14 +225,14 @@ export default function BrandEnquiryForm() {
               required
               value={formData.name}
               onChange={e => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Full Name / Designation"
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.name ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              placeholder="Full Name"
+              className={`w-full bg-[#09090b] border ${fieldErrors.name ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             />
-            {fieldErrors.name && <p className="text-xs text-red-400 mt-1">{fieldErrors.name[0]}</p>}
+            {fieldErrors.name && <p className="text-[11px] text-red-400 mt-1">{fieldErrors.name[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Business Email <span className="text-[#c9a84c]">*</span>
             </label>
             <input
@@ -249,13 +241,13 @@ export default function BrandEnquiryForm() {
               value={formData.email}
               onChange={e => setFormData({ ...formData, email: e.target.value })}
               placeholder="name@company.com"
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.email ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.email ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             />
-            {fieldErrors.email && <p className="text-xs text-red-400 mt-1">{fieldErrors.email[0]}</p>}
+            {fieldErrors.email && <p className="text-[11px] text-red-400 mt-1">{fieldErrors.email[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Phone Number <span className="text-[#c9a84c]">*</span>
             </label>
             <input
@@ -264,13 +256,13 @@ export default function BrandEnquiryForm() {
               value={formData.phone}
               onChange={e => setFormData({ ...formData, phone: e.target.value })}
               placeholder="+91 98765 43210"
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.phone ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.phone ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             />
-            {fieldErrors.phone && <p className="text-xs text-red-400 mt-1">{fieldErrors.phone[0]}</p>}
+            {fieldErrors.phone && <p className="text-[11px] text-red-400 mt-1">{fieldErrors.phone[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Brand Website / Social Link
             </label>
             <input
@@ -278,81 +270,76 @@ export default function BrandEnquiryForm() {
               value={formData.website_url}
               onChange={e => setFormData({ ...formData, website_url: e.target.value })}
               placeholder="https://brand.com"
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.website_url ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.website_url ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             />
-            {fieldErrors.website_url && <p className="text-xs text-red-400 mt-1">{fieldErrors.website_url[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
               Industry Sector <span className="text-[#c9a84c]">*</span>
             </label>
             <select
               required
               value={formData.industry}
               onChange={e => setFormData({ ...formData, industry: e.target.value })}
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.industry ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.industry ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             >
-              <option value="">Select your industry</option>
+              <option value="">Select industry</option>
               {INDUSTRIES.map(ind => (
                 <option key={ind} value={ind}>{ind}</option>
               ))}
             </select>
-            {fieldErrors.industry && <p className="text-xs text-red-400 mt-1">{fieldErrors.industry[0]}</p>}
           </div>
         </div>
       </div>
 
       {/* SECTION 2: Campaign Objective & Platforms */}
-      <div className="mb-10 pt-6 border-t border-white/[0.06]">
-        <h4 className="text-xs font-bold tracking-[0.2em] text-[#c9a84c] uppercase mb-4 flex items-center gap-2">
-          <span className="w-5 h-5 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] text-[#c9a84c] text-[10px] flex items-center justify-center font-bold">2</span>
-          Campaign Objective &amp; Platforms
-        </h4>
+      <div className="mb-6 pt-5 border-t border-white/[0.06]">
+        <p className="text-[11px] font-mono font-semibold text-[#c9a84c] uppercase tracking-wider mb-3">
+          02. Campaign Objective &amp; Format
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
-              Primary Campaign Objective <span className="text-[#c9a84c]">*</span>
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+              Campaign Objective <span className="text-[#c9a84c]">*</span>
             </label>
             <select
               required
               value={formData.campaign_objective}
               onChange={e => setFormData({ ...formData, campaign_objective: e.target.value })}
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.campaign_objective ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.campaign_objective ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             >
-              <option value="">Select campaign objective</option>
+              <option value="">Select objective</option>
               {CAMPAIGN_OBJECTIVES.map(obj => (
                 <option key={obj} value={obj}>{obj}</option>
               ))}
             </select>
-            {fieldErrors.campaign_objective && <p className="text-xs text-red-400 mt-1">{fieldErrors.campaign_objective[0]}</p>}
           </div>
 
           <div>
-            <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
-              Campaign Timeline <span className="text-[#c9a84c]">*</span>
+            <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+              Timeline <span className="text-[#c9a84c]">*</span>
             </label>
             <select
               required
               value={formData.timeline}
               onChange={e => setFormData({ ...formData, timeline: e.target.value })}
-              className={`w-full bg-[#0d0d0d] border ${fieldErrors.timeline ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+              className={`w-full bg-[#09090b] border ${fieldErrors.timeline ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
             >
-              <option value="">Select intended timeline</option>
+              <option value="">Select timeline</option>
               {TIMELINES.map(t => (
                 <option key={t} value={t}>{t}</option>
               ))}
             </select>
-            {fieldErrors.timeline && <p className="text-xs text-red-400 mt-1">{fieldErrors.timeline[0]}</p>}
           </div>
         </div>
 
         <div>
-          <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-3">
-            Interested Platforms &amp; Formats (Select all that apply) <span className="text-[#c9a84c]">*</span>
+          <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-2">
+            Interested Platforms <span className="text-[#c9a84c]">*</span>
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {PLATFORMS.map(p => {
               const checked = formData.platforms.includes(p.label)
               return (
@@ -360,14 +347,14 @@ export default function BrandEnquiryForm() {
                   type="button"
                   key={p.id}
                   onClick={() => handlePlatformToggle(p.label)}
-                  className={`text-left p-3.5 rounded-xl border text-sm transition-all duration-150 flex items-center justify-between ${
+                  className={`text-left p-2.5 rounded-lg border text-xs transition-colors flex items-center justify-between ${
                     checked
                       ? 'border-[#c9a84c] bg-[#c9a84c]/10 text-white font-medium'
-                      : 'border-white/10 bg-[#0d0d0d] text-zinc-400 hover:border-white/20'
+                      : 'border-white/10 bg-[#09090b] text-zinc-400 hover:border-white/20'
                   }`}
                 >
-                  <span>{p.label}</span>
-                  <span className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] ${
+                  <span className="text-[11px]">{p.label.split(' ')[0]}</span>
+                  <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center text-[9px] ${
                     checked ? 'border-[#c9a84c] bg-[#c9a84c] text-black font-bold' : 'border-zinc-600'
                   }`}>
                     {checked ? '✓' : ''}
@@ -376,75 +363,57 @@ export default function BrandEnquiryForm() {
               )
             })}
           </div>
-          {fieldErrors.platforms && <p className="text-xs text-red-400 mt-1.5">{fieldErrors.platforms[0]}</p>}
         </div>
       </div>
 
-      {/* SECTION 3: Budget & Additional Notes */}
-      <div className="mb-10 pt-6 border-t border-white/[0.06]">
-        <h4 className="text-xs font-bold tracking-[0.2em] text-[#c9a84c] uppercase mb-4 flex items-center gap-2">
-          <span className="w-5 h-5 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] text-[#c9a84c] text-[10px] flex items-center justify-center font-bold">3</span>
-          Estimated Budget &amp; Campaign Brief
-        </h4>
+      {/* SECTION 3: Budget & Notes */}
+      <div className="mb-6 pt-5 border-t border-white/[0.06]">
+        <p className="text-[11px] font-mono font-semibold text-[#c9a84c] uppercase tracking-wider mb-3">
+          03. Budget &amp; Brief
+        </p>
 
-        <div className="mb-6">
-          <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Estimated Budget Range (INR) <span className="text-[#c9a84c]">*</span>
+        <div className="mb-4">
+          <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+            Budget Range <span className="text-[#c9a84c]">*</span>
           </label>
           <select
             required
             value={formData.budget}
             onChange={e => setFormData({ ...formData, budget: e.target.value })}
-            className={`w-full bg-[#0d0d0d] border ${fieldErrors.budget ? 'border-red-500' : 'border-white/10'} rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors`}
+            className={`w-full bg-[#09090b] border ${fieldErrors.budget ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors`}
           >
             <option value="">Select budget range</option>
             {BUDGET_RANGES.map(b => (
               <option key={b} value={b}>{b}</option>
             ))}
           </select>
-          {fieldErrors.budget && <p className="text-xs text-red-400 mt-1">{fieldErrors.budget[0]}</p>}
         </div>
 
         <div>
-          <label className="block text-zinc-300 text-xs font-semibold uppercase tracking-wider mb-2">
-            Campaign Brief / Additional Information
+          <label className="block text-zinc-300 text-[11px] font-semibold uppercase tracking-wider mb-1.5">
+            Brief Notes (Optional)
           </label>
           <textarea
-            rows={4}
+            rows={3}
             value={formData.additional_info}
             onChange={e => setFormData({ ...formData, additional_info: e.target.value })}
-            placeholder="Tell us about your campaign goals, target audience, deliverables, or any specific messaging requirements..."
-            className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#c9a84c] transition-colors resize-y"
+            placeholder="Key messaging goals, product details, deliverables..."
+            className="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2.5 text-white text-xs focus:outline-none focus:border-[#c9a84c] transition-colors resize-y"
           />
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/[0.06]">
-        <p className="text-zinc-500 text-xs">
-          🔒 Direct submission to JR Films India Commercial Desk. No spam guaranteed.
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
+        <p className="text-zinc-500 text-[11px]">
+          Direct commercial routing to jrftunetalkies@gmail.com
         </p>
 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full sm:w-auto btn-gold px-8 py-4 rounded-xl text-sm font-bold shadow-xl shadow-yellow-900/20 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full sm:w-auto btn-gold px-6 py-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
         >
-          {submitting ? (
-            <>
-              <svg className="w-4 h-4 animate-spin text-black" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-              </svg>
-              Submitting Enquiry...
-            </>
-          ) : (
-            <>
-              Submit Brand Partnership Enquiry
-              <svg viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
-              </svg>
-            </>
-          )}
+          {submitting ? 'Submitting...' : 'Submit Partnership Enquiry →'}
         </button>
       </div>
     </form>
