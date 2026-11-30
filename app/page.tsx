@@ -50,11 +50,14 @@ export default async function HomePage() {
 
   const videos: VideoItem[] = rawVideos || []
 
-  // Authentic featured production for the Hero Banner
+  // Authentic productions from JR Films library for the Studio Showcase
   const patharakha = videos.find(v => v.title.toLowerCase().includes('patharakha') || v.series_name?.toLowerCase().includes('patharakha'))
-  const heroVideo = patharakha || videos[0]
-  const heroBannerUrl = heroVideo?.thumbnail_url || 'https://i.ytimg.com/vi/AyFAeuL9QRs/maxresdefault.jpg'
-  const heroBannerTitle = heroVideo?.title || 'Patharakha | Original Marathi Web Series'
+  const doghatTisari = videos.find(v => v.title.toLowerCase().includes('doghat') || v.category === 'films')
+  const schoolGhost = videos.find(v => v.title.toLowerCase().includes('ghost') || v.series_name?.toLowerCase().includes('ghost'))
+
+  const studioReelThumb = patharakha?.thumbnail_url || 'https://i.ytimg.com/vi/AyFAeuL9QRs/maxresdefault.jpg'
+  const filmThumb = doghatTisari?.thumbnail_url || 'https://i.ytimg.com/vi/ImVFkN6O9YI/maxresdefault.jpg'
+  const genreThumb = schoolGhost?.thumbnail_url || 'https://i.ytimg.com/vi/Rw0nLdI4Li8/maxresdefault.jpg'
 
   const films = byCategory(videos, 'films')
   const seriesAll = byCategory(videos, 'series')
@@ -126,53 +129,96 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Clearly Visible, High-Resolution Hero Banner */}
+            {/* Right Column: Business-Focused Studio Showcase (Film Production & Digital Media) */}
             <div className="lg:col-span-6">
-              <div className="relative group rounded-2xl overflow-hidden border border-[#c9a84c]/30 bg-[#141418] shadow-2xl shadow-black/80">
-                {/* 16:9 Image container with NO blackout overlay — crisp and vivid */}
-                <div className="relative aspect-video w-full overflow-hidden">
-                  <Image
-                    src={heroBannerUrl}
-                    alt={heroBannerTitle}
-                    fill
-                    priority
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  {/* Subtle filmic gradient only at the very bottom for title readability */}
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-
-                  {/* Badge top-left */}
-                  <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-[#c9a84c]/40 rounded-md px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#dfc17b] font-semibold">
-                    Featured Original Production
+              <div className="relative rounded-2xl p-1 bg-gradient-to-b from-[#c9a84c]/40 via-white/10 to-transparent shadow-2xl shadow-black/80">
+                <div className="bg-[#121216] rounded-[15px] p-4 md:p-5 border border-white/[0.06]">
+                  
+                  {/* Studio Header Bar */}
+                  <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#c9a84c] animate-pulse" />
+                      <span className="text-xs font-semibold text-white tracking-wide">
+                        JR Films Studio Showreel
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#dfc17b] bg-[#c9a84c]/10 border border-[#c9a84c]/30 px-2 py-0.5 rounded">
+                      Production House
+                    </span>
                   </div>
 
-                  {/* Play badge center */}
-                  {heroVideo && (
+                  {/* Main Cinematic Visual */}
+                  <div className="relative aspect-[16/9.5] w-full rounded-xl overflow-hidden border border-white/10 bg-[#0d0d10] mb-3 group">
+                    <Image
+                      src={studioReelThumb}
+                      alt="JR Films India Production Capabilities"
+                      fill
+                      priority
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
+
+                    {/* Studio capability tags overlay */}
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                      <span className="bg-black/75 backdrop-blur-md text-[10px] font-medium text-white px-2 py-0.5 rounded border border-white/15">
+                        Films &amp; Series
+                      </span>
+                      <span className="bg-black/75 backdrop-blur-md text-[10px] font-medium text-[#dfc17b] px-2 py-0.5 rounded border border-[#c9a84c]/30">
+                        Brand Campaigns
+                      </span>
+                    </div>
+
+                    {/* Center Action */}
                     <Link
-                      href={`/watch/${heroVideo.id}`}
-                      className="absolute inset-0 flex items-center justify-center group/play"
-                      aria-label="Watch Featured Video"
+                      href="/our-work"
+                      className="absolute inset-0 flex items-center justify-center group/action"
+                      aria-label="Explore Our Work"
                     >
-                      <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-black/60 backdrop-blur-sm border border-[#c9a84c] flex items-center justify-center group-hover/play:scale-110 group-hover/play:bg-[#c9a84c] transition-all">
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white group-hover/play:text-black ml-0.5 transition-colors">
+                      <div className="px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c9a84c] flex items-center gap-2 group-hover/action:scale-105 group-hover/action:bg-[#c9a84c] transition-all">
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-[#dfc17b] group-hover/action:text-black transition-colors">
                           <path d="M8 5v14l11-7z"/>
                         </svg>
+                        <span className="text-xs font-semibold text-white group-hover/action:text-black transition-colors">
+                          Explore Studio Portfolio
+                        </span>
                       </div>
                     </Link>
-                  )}
 
-                  {/* Bottom caption */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs">
-                    <p className="text-white font-medium truncate max-w-[80%] drop-shadow">
-                      {heroBannerTitle}
-                    </p>
-                    {heroVideo && (
-                      <Link href={`/watch/${heroVideo.id}`} className="text-[#dfc17b] text-[11px] font-semibold hover:underline shrink-0">
-                        Watch Now →
-                      </Link>
-                    )}
+                    {/* Bottom Metadata bar */}
+                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-zinc-300">
+                      <span>Script · Production · Distribution</span>
+                      <span className="text-[#dfc17b] font-mono">In-House Direction</span>
+                    </div>
                   </div>
+
+                  {/* 3 Authentic Production Capability Stills */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <Link href="/our-work#series" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
+                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
+                        <Image src={studioReelThumb} alt="Web Series" fill className="object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                      <p className="text-[10px] font-medium text-white truncate">Web Series</p>
+                      <p className="text-[9px] text-zinc-400">Episodic Originals</p>
+                    </Link>
+
+                    <Link href="/our-work#films" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
+                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
+                        <Image src={filmThumb} alt="Short Films" fill className="object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                      <p className="text-[10px] font-medium text-white truncate">Films</p>
+                      <p className="text-[9px] text-zinc-400">Shorts &amp; Drama</p>
+                    </Link>
+
+                    <Link href="/brand-collaborations" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
+                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
+                        <Image src={genreThumb} alt="Brand Collaborations" fill className="object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                      <p className="text-[10px] font-medium text-[#dfc17b] truncate">Brand Collabs</p>
+                      <p className="text-[9px] text-zinc-400">Digital Reach</p>
+                    </Link>
+                  </div>
+
                 </div>
               </div>
             </div>
@@ -324,17 +370,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 5: Entertainment Portfolio (CINEMATIC DARK FOR MAXIMUM VIDEO CONTRAST) ── */}
+      {/* ── SECTION 5: Selected Projects / Entertainment Portfolio ── */}
       <section className="py-16 md:py-24 bg-[#09090b] text-white">
         <div className="max-w-6xl mx-auto px-6 md:px-10 mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="text-label text-[#c9a84c] mb-1">Our Portfolio</p>
+              <p className="text-label text-[#c9a84c] mb-1">Entertainment Portfolio</p>
               <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
-                Original Productions
+                Selected Projects &amp; Original Productions
               </h2>
+              <p className="text-xs text-zinc-400 mt-1 max-w-lg">
+                Our proven storytelling track record across original films, web series, and digital video productions.
+              </p>
             </div>
-            <Link href="/our-work" className="btn-outline-gold px-4 py-2 rounded-lg text-xs font-medium">
+            <Link href="/our-work" className="btn-outline-gold px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap">
               View Complete Portfolio →
             </Link>
           </div>

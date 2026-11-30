@@ -212,49 +212,63 @@ export default function BrandCollaborationsPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 icon: '📱',
-                title: 'Social Media Promotions',
-                desc: 'Targeted Instagram and Facebook promotions leveraging 480K+ combined Meta followers. Co-authored reels, promotional posts, and interactive story campaigns.',
-                points: ['Co-authored Instagram Reels', 'Facebook video campaigns', 'Creator endorsements & shoutouts'],
+                title: 'Instagram & Facebook Promotions',
+                desc: 'Targeted promotions leveraging 480K+ combined Meta followers. Co-authored reels, promotional posts, and interactive story campaigns.',
+                points: ['Co-authored Instagram Reels', 'Facebook video campaigns', 'High-intent regional reach'],
               },
               {
                 icon: '▶️',
                 title: 'YouTube Integrations & Shorts',
                 desc: 'Sponsored mid-roll segments, brand mentions, and dedicated YouTube Shorts placed within trending JR Films releases to engage 100K+ subscribers.',
-                points: ['60-90s dedicated mid-roll segments', 'Branded YouTube Shorts & community posts', 'Pinned comments & video description links'],
+                points: ['60–90s mid-roll segments', 'Branded YouTube Shorts', 'Pinned comments & links'],
               },
               {
                 icon: '🎬',
-                title: 'Sponsored Entertainment',
-                desc: 'Original episodes or mini-series written and produced around your brand narrative, positioning your product at the core of the story.',
-                points: ['Custom episodic web series', 'Branded short films with character integration', '"Presented By" title sponsorships'],
+                title: 'Sponsored Entertainment Content',
+                desc: 'Original story-driven films and branded entertainment written around your core message without feeling like an intrusive ad.',
+                points: ['Branded short films', 'Organic message integration', 'High emotional affinity'],
               },
               {
                 icon: '📦',
-                title: 'Product Placement',
-                desc: 'Natural, storyline-driven product placement in original films and series. Seamlessly integrated into daily scenes without feeling like an ad.',
-                points: ['In-scene product handling & usage', 'Visual environment placement', 'Natural dialogue mentions'],
+                title: 'Product Placement in Films & Series',
+                desc: 'Natural, storyline-driven product placement in original films and series. Seamlessly integrated into daily scenes and character interactions.',
+                points: ['In-scene product handling', 'Visual set placement', 'Organic script references'],
+              },
+              {
+                icon: '📺',
+                title: 'Sponsored Episodes & Series',
+                desc: 'Custom episodic storylines or "Presented By" title sponsorships for full web series seasons with maximum brand recall.',
+                points: ['Title season sponsorship', 'Dedicated episode arcs', 'Co-branded opening titles'],
               },
               {
                 icon: '🚩',
-                title: 'Regional Brand Campaigns',
-                desc: 'Culturally grounded Marathi and Hindi campaigns designed specifically for regional festivals, localized rollouts, and Maharashtra impact.',
-                points: ['Festival campaigns (Ganesh Utsav, Diwali)', 'Colloquial regional copywriting', 'Targeted regional distribution'],
+                title: 'Marathi & Hindi Regional Campaigns',
+                desc: 'Culturally grounded campaigns designed specifically for regional festivals, localized product launches, and tier-1/tier-2 Maharashtra impact.',
+                points: ['Festival campaigns (Ganesh Utsav, Diwali)', 'Colloquial Marathi & Hindi copy', 'Targeted regional distribution'],
+              },
+              {
+                icon: '🔄',
+                title: 'Integrated Brand Campaigns',
+                desc: 'Comprehensive multi-platform packages coordinating YouTube, Instagram, Facebook, and PR distribution for unified brand impact.',
+                points: ['Multi-platform rollout', 'Cross-channel narrative arc', 'Synchronized release timing'],
               },
               {
                 icon: '🎥',
-                title: 'Brand Video Production',
+                title: 'Video Production for Brands',
                 desc: 'Professional commercial films, corporate profiles, and founder journeys produced for your own digital channels, website, or paid ads.',
-                points: ['Digital ad commercials (DVC)', 'Corporate identity & founder films', 'Product launch & showcase assets'],
+                points: ['Digital commercial ads (DVC)', 'Corporate & founder films', 'Product launch & showcase assets'],
               },
             ].map(item => (
-              <div key={item.title} className="p-5 rounded-xl bg-white border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] transition-all">
-                <div className="text-xl mb-3">{item.icon}</div>
-                <h3 className="text-sm font-semibold text-[#18181b] mb-2">{item.title}</h3>
-                <p className="text-xs text-[#52525b] leading-relaxed mb-4">{item.desc}</p>
+              <div key={item.title} className="p-5 rounded-xl bg-white border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] transition-all flex flex-col justify-between">
+                <div>
+                  <div className="text-xl mb-3">{item.icon}</div>
+                  <h3 className="text-sm font-semibold text-[#18181b] mb-2">{item.title}</h3>
+                  <p className="text-xs text-[#52525b] leading-relaxed mb-4">{item.desc}</p>
+                </div>
                 <ul className="text-[11px] text-[#71717a] space-y-1 pt-3 border-t border-[#e8e6e1]">
                   {item.points.map(pt => (
                     <li key={pt}>• {pt}</li>
