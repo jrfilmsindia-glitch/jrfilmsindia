@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+
+:root {
+  --color-charcoal: #0d0d0d;
+  --color-charcoal-mid: #111111;
+  --color-charcoal-light: #1a1a1a;
+  --color-gold: #c9a84c;
+  --color-gold-light: #e2c07a;
+  --color-gold-pale: #f0dfa0;
+  --color-gold-muted: #a08030;
+  --color-champagne: #d4b896;
+  --color-offwhite: #f5f0e8;
+  --font-outfit: 'Outfit', system-ui, sans-serif;
+}
+
 /* ─── Base ───────────────────────────────────────────────────────────────── */
 
 html {
@@ -8,11 +23,92 @@ html {
 }
 
 body {
-  background-color: #0a0a0f;
+  background-color: var(--color-charcoal);
   color: #ffffff;
   font-family: var(--font-outfit), system-ui, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* ─── Gold gradient text ─────────────────────────────────────────────────── */
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c9a84c 0%, #e2c07a 50%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, #c9a84c 0%, #e2c07a 50%, #d4b896 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #c9a84c, #e2c07a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Cinematic typography utilities ─────────────────────────────────────── */
+
+.text-cinematic {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+.text-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.text-fluid-2xl {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.text-fluid-xl {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+/* ─── Gold border/accent helpers ─────────────────────────────────────────── */
+
+.border-gold {
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.border-gold-strong {
+  border-color: rgba(201, 168, 76, 0.7);
+}
+
+/* ─── Gold CTA button ────────────────────────────────────────────────────── */
+
+.btn-gold {
+  background: linear-gradient(135deg, #c9a84c 0%, #e2c07a 100%);
+  color: #0d0d0d;
+  font-weight: 700;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.btn-gold:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  color: #c9a84c;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(201, 168, 76, 0.1);
+  color: #e2c07a;
 }
 
 /* ─── Scrollbar utilities ────────────────────────────────────────────────── */
@@ -46,16 +142,16 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    #1c1c24 25%,
-    #2a2a38 50%,
-    #1c1c24 75%
+    #1c1c1c 25%,
+    #2a2a2a 50%,
+    #1c1c1c 75%
   );
   background-size: 800px 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: 4px;
 }
 
-/* ─── Card hover — clean scale, no blur/shadow ───────────────────────────── */
+/* ─── Card hover ─────────────────────────────────────────────────────────── */
 
 .card-hover {
   transition: transform 0.18s ease;
@@ -82,19 +178,40 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* ─── Gradient text ──────────────────────────────────────────────────────── */
+/* ─── Section dividers ───────────────────────────────────────────────────── */
 
-.text-gradient-brand {
-  background: linear-gradient(135deg, #a78bfa, #ec4899);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.3), transparent);
+}
+
+/* ─── Cinematic grain overlay (subtle) ───────────────────────────────────── */
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -2%); }
+  30% { transform: translate(2%, -1%); }
+  50% { transform: translate(-1%, 2%); }
+  70% { transform: translate(1%, 1%); }
+  90% { transform: translate(-2%, 1%); }
+}
+
+/* ─── Fade in animation ──────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   .card-hover:hover { transform: none; }
-  .skeleton { animation: none; background: #1c1c24; }
+  .skeleton { animation: none; background: #1c1c1c; }
+  .btn-gold:hover { transform: none; }
   * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

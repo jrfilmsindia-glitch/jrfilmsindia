@@ -4,97 +4,123 @@ import Footer from '@/components/Footer'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'About – JR Films India | Film & Content Production House',
-  description: 'JR Films India is a film and content production house creating films, branded content, corporate videos and digital stories for brands, businesses and creators.',
+  title: 'About Us | JR Films India — Film Production & Digital Media',
+  description: 'JR Films India is a premier film production house and digital media company creating films, branded content, corporate videos and digital stories across India.',
+  openGraph: {
+    title: 'About Us | JR Films India',
+    description: 'Stories that connect. Brands that grow. Discover JR Films India—film production, digital media distribution, and brand collaborations.',
+  },
 }
 
 const VALUES = [
-  { title: 'Authentic Storytelling', desc: 'Every project begins with a genuine story — real emotions, real people, real impact.' },
-  { title: 'Creative Excellence', desc: 'We approach every production with the same care, regardless of scale or format.' },
-  { title: 'End-to-End Service', desc: 'From concept to final delivery, we handle every stage of the production process.' },
-  { title: 'Client Partnership', desc: 'We work closely with every client to ensure their vision is realised on screen.' },
+  {
+    title: 'Authentic Storytelling',
+    desc: 'Every production begins with a genuine narrative core — real human emotions, culturally grounded characters, and meaningful resonance.',
+  },
+  {
+    title: 'Cinematic Craftsmanship',
+    desc: 'We approach every project with uncompromising aesthetic care across lighting, framing, sound design, and color grading.',
+  },
+  {
+    title: 'End-to-End Production',
+    desc: 'From initial creative concept, scripting, and casting through to final post-production finishing and distribution.',
+  },
+  {
+    title: 'Strategic Brand Partnership',
+    desc: 'We integrate brand narratives seamlessly into digital storytelling, providing genuine audience reach without forced advertising.',
+  },
 ]
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#08060f] text-white">
+    <main className="min-h-screen bg-[#0d0d0d] text-white">
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 px-6 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(109,40,217,0.25),transparent)] pointer-events-none" />
-        <p className="text-violet-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">About Us</p>
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-br from-white via-white to-violet-300 bg-clip-text text-transparent">
-          JR Films India
-        </h1>
-        <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-          Film & Content Production House. We create visual stories for brands, businesses, creators and audiences.
-        </p>
+      <section className="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 text-center overflow-hidden bg-[#0d0d0d]">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-[#c9a84c]/5 blur-[120px] pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto relative z-10">
+          <p className="text-label text-[#c9a84c] mb-6 flex items-center justify-center gap-3">
+            <span className="w-8 h-px bg-[#c9a84c]" />
+            About JR Films India
+            <span className="w-8 h-px bg-[#c9a84c]" />
+          </p>
+          <h1 className="text-cinematic text-white text-fluid-2xl mb-8 leading-[0.98]">
+            Creative Storytelling.<br />
+            <span className="text-gold-gradient">Production Excellence.</span>
+          </h1>
+          <p className="text-zinc-400 text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
+            A Mumbai-based film production house and digital media company bridging the gap between compelling storytelling, regional audience reach, and commercial brand growth.
+          </p>
+        </div>
+
+        <div className="section-divider-gold absolute bottom-0 inset-x-0" />
       </section>
 
       {/* Who We Are */}
-      <section className="max-w-3xl mx-auto px-6 pb-16">
-        <p className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase mb-4">Who We Are</p>
-        <div className="space-y-5 text-gray-400 text-base leading-relaxed">
+      <section className="max-w-4xl mx-auto px-6 py-20">
+        <p className="text-label text-[#c9a84c] mb-4">Who We Are</p>
+        <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">
+          Crafting stories that move people and build lasting connections.
+        </h2>
+        <div className="space-y-6 text-zinc-300 text-base md:text-lg leading-relaxed">
           <p>
-            JR Films India is a film and content production house focused on creating engaging visual stories for brands, businesses, creators and audiences. We undertake film production, branded content, corporate videos, social media content, music videos and digital storytelling — handling every stage from concept to final delivery.
+            JR Films India is a full-service film production house, digital media company, and brand collaboration partner. We undertake commercial film production, branded entertainment, web series, corporate videos, music videos, and digital video campaigns — managing every phase from creative ideation to delivery.
           </p>
           <p>
-            What started as a passion project has grown into a creative production house producing original Marathi and Hindi content — short films, web series, vertical-format stories, songs and branded videos — all crafted with the same care, regardless of length or format.
+            With an established digital presence across YouTube (100K+ subscribers), Instagram (300K+ followers), and Facebook (300K+ followers), JR Films connects authentic Marathi and Hindi narratives with passionate, highly engaged audiences across India.
           </p>
           <p>
-            Our work spans emotional family dramas like <span className="text-white font-medium">Patharakha</span> and spine-chilling horror series like <span className="text-white font-medium">School Ghost</span>, alongside short-form content and brand films. We believe great stories don't require big budgets — just honesty, creative thinking and the right team.
+            Our original productions span poignant family dramas such as <span className="text-white font-semibold">Patharakha</span> and suspenseful genre series like <span className="text-white font-semibold">School Ghost</span>, alongside viral short-form content and high-energy music videos. We combine deep narrative instinct with professional production standards to create memorable screen experiences.
           </p>
         </div>
       </section>
 
-      {/* What We Do */}
-      <section className="border-t border-white/5">
-        <div className="max-w-5xl mx-auto px-6 py-16">
-          <p className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase mb-4">What We Do</p>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-10">We handle your production from start to finish.</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {/* Pillars */}
+      <section className="py-20 bg-[#111111] relative">
+        <div className="section-divider-gold absolute top-0 inset-x-0" />
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="mb-14">
+            <p className="text-label text-[#c9a84c] mb-3">Core Pillars</p>
+            <h2 className="text-cinematic text-white text-fluid-xl">How We Approach Every Project</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {VALUES.map(v => (
-              <div key={v.title} className="bg-white/[0.03] border border-white/8 rounded-2xl p-6">
-                <h3 className="text-white font-bold mb-2">{v.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
+              <div key={v.title} className="bg-[#161616] border border-white/[0.08] rounded-2xl p-8 hover:border-[#c9a84c]/30 transition-all">
+                <div className="w-8 h-px bg-[#c9a84c] mb-4" />
+                <h3 className="text-white text-lg font-bold mb-3">{v.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
+        <div className="section-divider-gold absolute bottom-0 inset-x-0" />
       </section>
 
-      {/* Connect */}
-      <section className="border-t border-white/5">
-        <div className="max-w-3xl mx-auto px-6 py-16">
-          <p className="text-violet-400 text-xs font-bold tracking-[0.25em] uppercase mb-4">Find Us</p>
-          <h2 className="text-white text-xl font-bold mb-6">Connect with us</h2>
-          <div className="flex flex-wrap gap-4 mb-10">
-            <a href="https://www.youtube.com/@JR_Films2023" target="_blank" className="text-sm text-gray-400 hover:text-violet-400 transition flex items-center gap-2 bg-white/5 border border-white/8 px-4 py-2 rounded-lg">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-red-500"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              YouTube
-            </a>
-            <a href="https://www.instagram.com/jrfilms_india" target="_blank" className="text-sm text-gray-400 hover:text-violet-400 transition flex items-center gap-2 bg-white/5 border border-white/8 px-4 py-2 rounded-lg">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-pink-500"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-              Instagram
-            </a>
-            <a href="https://www.facebook.com/share/1G6cE8i68Z/" target="_blank" className="text-sm text-gray-400 hover:text-violet-400 transition flex items-center gap-2 bg-white/5 border border-white/8 px-4 py-2 rounded-lg">
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-blue-500"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              Facebook
-            </a>
-          </div>
+      {/* Quick Connect & CTAs */}
+      <section className="py-20 px-6 max-w-4xl mx-auto text-center">
+        <p className="text-label text-[#c9a84c] mb-4">Collaborate With Us</p>
+        <h2 className="text-cinematic text-white text-3xl md:text-5xl mb-6">
+          Ready to Work Together?
+        </h2>
+        <p className="text-zinc-400 text-base max-w-xl mx-auto mb-10 leading-relaxed">
+          Whether you want to sponsor an upcoming series, commission a commercial, or partner on a digital campaign, our team is ready to collaborate.
+        </p>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link href="/start-a-project" className="bg-violet-600 hover:bg-violet-500 text-white font-bold px-7 py-3.5 rounded-xl transition text-sm shadow-lg shadow-violet-900/40 text-center">
-              Start a Project
-            </Link>
-            <Link href="/explore" className="bg-white/10 hover:bg-white/15 text-white font-semibold px-7 py-3.5 rounded-xl transition text-sm text-center">
-              View Our Work
-            </Link>
-            <Link href="/team" className="bg-white/10 hover:bg-white/15 text-white font-semibold px-7 py-3.5 rounded-xl transition text-sm text-center">
-              Meet the Team
-            </Link>
-          </div>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link
+            href="/brand-collaborations"
+            className="btn-gold px-8 py-4 rounded-xl font-bold text-sm shadow-xl shadow-yellow-900/20"
+          >
+            Partner With Us
+          </Link>
+          <Link
+            href="/start-a-project"
+            className="btn-outline-gold px-8 py-4 rounded-xl font-semibold text-sm"
+          >
+            Start a Production Project
+          </Link>
         </div>
       </section>
 

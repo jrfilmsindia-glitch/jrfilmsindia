@@ -83,7 +83,6 @@ export default function ExplorePage() {
   const paginated = filtered.slice(0, page * PER_PAGE)
   const hasMore   = paginated.length < filtered.length
 
-  // Pick grid variant based on active filter
   function gridVariant(): 'landscape' | 'short' {
     if (filter === 'shorts' || filter === 'reels') return 'short'
     return 'landscape'
@@ -94,30 +93,31 @@ export default function ExplorePage() {
     : videos.filter(v => v.category === filter).length
 
   return (
-    <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
+    <main className="min-h-screen bg-[#0d0d0d] pb-mobile-nav">
       <Navbar />
 
-      <div className="pt-20 pb-12">
+      <div className="pt-24 pb-16">
 
         {/* ── Header ── */}
-        <div className="px-4 md:px-10 mb-6 pt-4">
-          <h1 className="text-white text-2xl md:text-4xl font-bold">Explore</h1>
-          <p className="text-zinc-500 text-sm mt-1">
-            {loading ? '…' : `${totalForFilter} title${totalForFilter !== 1 ? 's' : ''}`}
+        <div className="px-5 md:px-10 mb-8 pt-4">
+          <p className="text-label text-[#c9a84c] mb-2">Original Content &amp; Productions</p>
+          <h1 className="text-white text-3xl md:text-5xl font-extrabold tracking-tight">Explore Our Catalogue</h1>
+          <p className="text-zinc-400 text-sm mt-2">
+            {loading ? 'Loading titles…' : `${totalForFilter} title${totalForFilter !== 1 ? 's' : ''} available`}
           </p>
         </div>
 
         {/* ── Filters + Sort ── */}
-        <div className="flex items-center justify-between gap-3 px-4 md:px-10 mb-8 flex-wrap">
-          <div className="flex gap-1.5 flex-wrap">
+        <div className="flex items-center justify-between gap-3 px-5 md:px-10 mb-10 flex-wrap">
+          <div className="flex gap-2 flex-wrap">
             {FILTERS.map(f => (
               <button
                 key={f.value}
                 onClick={() => { setFilter(f.value); setPage(1) }}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-150 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-150 ${
                   filter === f.value
-                    ? 'bg-violet-600 text-white'
-                    : 'bg-white/8 text-zinc-400 hover:bg-white/15 hover:text-white'
+                    ? 'btn-gold shadow-md shadow-yellow-900/20'
+                    : 'bg-white/5 border border-white/10 text-zinc-400 hover:border-white/20 hover:text-white'
                 }`}
               >
                 {f.label}
@@ -127,7 +127,7 @@ export default function ExplorePage() {
           <select
             value={sort}
             onChange={e => { setSort(e.target.value); setPage(1) }}
-            className="bg-zinc-900 border border-white/10 text-zinc-300 text-sm rounded-lg px-3 py-1.5 outline-none focus:border-violet-500 transition-colors"
+            className="bg-[#141414] border border-white/10 text-zinc-300 text-xs rounded-xl px-4 py-2 outline-none focus:border-[#c9a84c] transition-colors"
           >
             {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
@@ -138,18 +138,17 @@ export default function ExplorePage() {
           loading ? (
             <div className="space-y-8">
               <RailSkeleton variant="landscape" count={6} />
-              <RailSkeleton variant="landscape" count={6} />
               <RailSkeleton variant="short"     count={8} />
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-4">
 
               {films.length > 0 && (
                 <section>
-                  <div className="px-4 md:px-10 mb-1">
+                  <div className="px-5 md:px-10 mb-2">
                     <SectionHeader title="Films" count={films.length} />
                   </div>
-                  <div className="px-4 md:px-10">
+                  <div className="px-5 md:px-10">
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                       {films.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
                     </div>
@@ -158,8 +157,8 @@ export default function ExplorePage() {
               )}
 
               {seriesUniq.length > 0 && (
-                <section className="pt-6">
-                  <div className="px-4 md:px-10 mb-1">
+                <section className="pt-8">
+                  <div className="px-5 md:px-10 mb-2">
                     <SectionHeader title="Series" count={seriesUniq.length} />
                   </div>
                   <ContentRail videos={seriesUniq.filter(v => !isVertical(v))} variant="landscape" />
@@ -170,8 +169,8 @@ export default function ExplorePage() {
               )}
 
               {shortsVertical.length > 0 && (
-                <section className="pt-6">
-                  <div className="px-4 md:px-10 mb-1">
+                <section className="pt-8">
+                  <div className="px-5 md:px-10 mb-2">
                     <SectionHeader title="Shorts & Reels" count={shortsVertical.length + reels.length} />
                   </div>
                   <ContentRail videos={shortsVertical} variant="short" />
@@ -179,11 +178,11 @@ export default function ExplorePage() {
               )}
 
               {shortsLandscape.length > 0 && (
-                <section className="pt-4">
-                  <div className="px-4 md:px-10 mb-1">
+                <section className="pt-6">
+                  <div className="px-5 md:px-10 mb-2">
                     <SectionHeader title="Short Films" count={shortsLandscape.length} />
                   </div>
-                  <div className="px-4 md:px-10">
+                  <div className="px-5 md:px-10">
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                       {shortsLandscape.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
                     </div>
@@ -192,11 +191,11 @@ export default function ExplorePage() {
               )}
 
               {music.length > 0 && (
-                <section className="pt-6">
-                  <div className="px-4 md:px-10 mb-1">
+                <section className="pt-8">
+                  <div className="px-5 md:px-10 mb-2">
                     <SectionHeader title="Music Videos" count={music.length} />
                   </div>
-                  <div className="px-4 md:px-10">
+                  <div className="px-5 md:px-10">
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                       {music.map(v => <ContentCard key={v.id} video={v} variant="landscape" simple />)}
                     </div>
@@ -213,14 +212,14 @@ export default function ExplorePage() {
 
         {/* ── FILTERED view: single category grid ── */}
         {filter !== 'all' && (
-          <div className="px-4 md:px-10">
+          <div className="px-5 md:px-10">
             {loading ? (
               <GridSkeleton count={24} />
             ) : filtered.length === 0 ? (
               <EmptyState />
             ) : (
               <>
-                <div className={`grid gap-3 ${
+                <div className={`grid gap-4 ${
                   gridVariant() === 'short'
                     ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                     : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
@@ -235,12 +234,12 @@ export default function ExplorePage() {
                   ))}
                 </div>
                 {hasMore && (
-                  <div className="mt-10 flex justify-center">
+                  <div className="mt-12 flex justify-center">
                     <button
                       onClick={() => setPage(p => p + 1)}
-                      className="px-8 py-3 bg-white/8 hover:bg-white/15 text-white text-sm font-medium rounded-lg transition-colors"
+                      className="px-8 py-3.5 btn-outline-gold text-sm font-semibold rounded-xl"
                     >
-                      Load More
+                      Load More Titles
                     </button>
                   </div>
                 )}
@@ -259,7 +258,7 @@ function SectionHeader({ title, count }: { title: string; count: number }) {
   return (
     <div className="flex items-baseline gap-2 mb-3">
       <h2 className="text-white text-lg font-bold">{title}</h2>
-      <span className="text-zinc-600 text-sm">{count}</span>
+      <span className="text-[#c9a84c] text-xs font-mono font-semibold">({count})</span>
     </div>
   )
 }
@@ -267,13 +266,13 @@ function SectionHeader({ title, count }: { title: string; count: number }) {
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center px-4">
-      <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8 text-zinc-600">
+      <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-8 h-8 text-zinc-500">
           <path strokeLinecap="round" strokeLinejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75.125V6.375m0 0A1.125 1.125 0 013.375 5.25h17.25c.621 0 1.125.504 1.125 1.125M3.375 6.375h17.25M21 6.375v12M21 18.375c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125M21 18.375V6.375" />
         </svg>
       </div>
-      <p className="text-zinc-400 text-base font-medium">Nothing here yet</p>
-      <p className="text-zinc-600 text-sm mt-1">Content will appear here once added</p>
+      <p className="text-zinc-300 text-base font-medium">No videos found</p>
+      <p className="text-zinc-500 text-xs mt-1">Content will appear here once published</p>
     </div>
   )
 }
