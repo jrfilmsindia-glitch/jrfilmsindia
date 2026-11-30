@@ -9,26 +9,25 @@ export const metadata: Metadata = {
   description: 'Connect your brand with stories people love. JR Films India partners with national and regional brands for sponsored entertainment, social media campaigns, product placements and high-impact digital promotions.',
   openGraph: {
     title: 'Brand Collaborations & Sponsorships | JR Films India',
-    description: 'Partner with JR Films India to reach 100K+ on YouTube, 300K+ on Instagram, and 300K+ on Facebook through authentic Marathi & Hindi storytelling and digital video production.',
+    description: 'Partner with JR Films India to reach 100K+ on YouTube, 300K+ on Instagram, and 183K on Facebook through authentic Marathi & Hindi storytelling and digital video production.',
     images: [{ url: '/jrf-logo.png', width: 400, height: 254, alt: 'JR Films India' }],
   },
 }
 
 export default function BrandCollaborationsPage() {
   return (
-    <main className="min-h-screen bg-[#09090b] text-[#e4e4e7]">
+    <main className="min-h-screen bg-[#09090b]">
       <Navbar />
 
-      {/* ── 1. PREMIUM HERO SECTION ── */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-[#09090b]">
-        {/* Subtle ambient gradient */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-[#c9a84c]/4 blur-[120px] pointer-events-none" />
+      {/* ── 1. PREMIUM HERO SECTION (CINEMATIC DARK) ── */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-[#09090b] via-[#111114] to-[#09090b]">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[300px] rounded-full bg-[#c9a84c]/6 blur-[120px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
           <div className="inline-flex items-center gap-2 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]" />
             <span className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#dfc17b]">
-              Brand Partnerships &amp; Media Distribution
+              Brand Partnerships &amp; Digital Media
             </span>
           </div>
 
@@ -63,135 +62,135 @@ export default function BrandCollaborationsPage() {
         <div className="section-divider-gold absolute bottom-0 inset-x-0" />
       </section>
 
-      {/* ── 2. AUDIENCE REACH & VERIFIED METRICS ── */}
-      <section className="py-12 md:py-16 bg-[#0e0e11] border-b border-white/[0.08]">
+      {/* ── 2. AUDIENCE REACH & VERIFIED METRICS (BRIGHT / LIGHT SECTION) ── */}
+      <section className="bg-[#f8f7f4] text-[#18181b] py-14 md:py-18 border-b border-[#e8e6e1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-              <p className="text-label text-[#c9a84c] mb-1">Audience Reach</p>
-              <h2 className="text-xl md:text-2xl font-semibold text-white tracking-tight">
+              <p className="text-label-dark mb-1">Audience Reach</p>
+              <h2 className="text-xl md:text-2xl font-semibold text-[#18181b] tracking-tight">
                 Established Digital Community
               </h2>
             </div>
-            <p className="text-xs text-zinc-400 max-w-md">
+            <p className="text-xs text-[#52525b] max-w-md">
               Platform-specific subscriber and follower counts as reported by business owner.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-4 text-center">
-              <p className="text-2xl md:text-3xl font-bold font-mono text-white tracking-tight">100K+</p>
-              <p className="text-xs font-semibold text-zinc-300 mt-1">YouTube</p>
-              <p className="text-[11px] text-zinc-500">Subscribers</p>
-              <a href="https://www.youtube.com/@JR_Films2023" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#c9a84c] hover:underline block mt-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-white border border-[#e8e6e1] rounded-xl p-4 text-center shadow-sm">
+              <p className="text-2xl md:text-3xl font-bold font-mono text-[#18181b] tracking-tight">100K+</p>
+              <p className="text-xs font-semibold text-red-600 mt-1">YouTube</p>
+              <p className="text-[11px] text-[#71717a]">Subscribers</p>
+              <a href="https://www.youtube.com/@JR_Films2023" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#9e7f2b] hover:underline block mt-2">
                 @JR_Films2023 ↗
               </a>
             </div>
 
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-4 text-center">
-              <p className="text-2xl md:text-3xl font-bold font-mono text-white tracking-tight">300K+</p>
-              <p className="text-xs font-semibold text-zinc-300 mt-1">Instagram</p>
-              <p className="text-[11px] text-zinc-500">Followers</p>
-              <a href="https://www.instagram.com/jrfilms_india" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#c9a84c] hover:underline block mt-2">
+            <div className="bg-white border border-[#e8e6e1] rounded-xl p-4 text-center shadow-sm">
+              <p className="text-2xl md:text-3xl font-bold font-mono text-[#18181b] tracking-tight">300K+</p>
+              <p className="text-xs font-semibold text-pink-600 mt-1">Instagram</p>
+              <p className="text-[11px] text-[#71717a]">Followers</p>
+              <a href="https://www.instagram.com/jrfilms_india" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#9e7f2b] hover:underline block mt-2">
                 @jrfilms_india ↗
               </a>
             </div>
 
-            <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-4 text-center">
-              <p className="text-2xl md:text-3xl font-bold font-mono text-white tracking-tight">300K+</p>
-              <p className="text-xs font-semibold text-zinc-300 mt-1">Facebook</p>
-              <p className="text-[11px] text-zinc-500">Followers</p>
-              <a href="https://www.facebook.com/share/1G6cE8i68Z/" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#c9a84c] hover:underline block mt-2">
-                JR Films India ↗
+            <div className="bg-white border border-[#e8e6e1] rounded-xl p-4 text-center shadow-sm">
+              <p className="text-2xl md:text-3xl font-bold font-mono text-[#18181b] tracking-tight">183K</p>
+              <p className="text-xs font-semibold text-blue-600 mt-1">Facebook</p>
+              <p className="text-[11px] text-[#71717a]">Followers</p>
+              <a href="https://www.facebook.com/justrealfilms/followers/" target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#9e7f2b] hover:underline block mt-2">
+                @justrealfilms ↗
               </a>
             </div>
 
-            <div className="bg-white/[0.02] border border-[#c9a84c]/20 rounded-xl p-4 text-center bg-gradient-to-b from-[#c9a84c]/5 to-transparent">
-              <p className="text-2xl md:text-3xl font-bold font-mono text-[#dfc17b] tracking-tight">100K–500K</p>
-              <p className="text-xs font-semibold text-zinc-200 mt-1">Typical Views</p>
-              <p className="text-[11px] text-zinc-500">Per Video Release</p>
-              <span className="text-[10px] text-zinc-400 block mt-2 font-mono">Owner-Provided</span>
+            <div className="bg-white border border-[#c9a84c]/40 rounded-xl p-4 text-center shadow-sm">
+              <p className="text-2xl md:text-3xl font-bold font-mono text-[#9e7f2b] tracking-tight">100K–500K</p>
+              <p className="text-xs font-semibold text-[#18181b] mt-1">Typical Views</p>
+              <p className="text-[11px] text-[#71717a]">Per Video Release</p>
+              <span className="text-[10px] text-[#71717a] block mt-2 font-mono">Owner-Provided</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 3. MARATHI & HINDI AUDIENCE OPPORTUNITY ── */}
-      <section className="py-16 md:py-20 bg-[#09090b]">
+      {/* ── 3. MARATHI & HINDI AUDIENCE OPPORTUNITY (CRISP WHITE SECTION) ── */}
+      <section className="bg-white text-[#18181b] py-16 md:py-20 border-b border-[#e8e6e1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7">
-              <p className="text-label text-[#c9a84c] mb-2">Regional Commercial Advantage</p>
-              <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-4 leading-tight">
+              <p className="text-label-dark mb-1">Regional Commercial Advantage</p>
+              <h2 className="text-2xl md:text-3xl font-semibold text-[#18181b] tracking-tight mb-4 leading-tight">
                 Why Regional Storytelling<br />
-                <span className="text-gold-gradient font-normal italic">Drives High Commercial Value</span>
+                <span className="text-gold-gradient-dark font-normal italic">Drives High Commercial Value</span>
               </h2>
-              <p className="text-zinc-300 text-sm leading-relaxed mb-4">
+              <p className="text-[#52525b] text-sm leading-relaxed mb-4">
                 India&apos;s digital consumption is led by regional audiences. Viewers in Maharashtra and Hindi-speaking markets deeply value content that reflects their language, daily realities, and cultural touchpoints.
               </p>
-              <p className="text-zinc-400 text-xs md:text-sm leading-relaxed mb-6">
+              <p className="text-[#52525b] text-xs md:text-sm leading-relaxed mb-6">
                 Unlike passive banner ads, story integration builds authentic trust. When your brand appears within our films, web series, and reels, audiences perceive the connection organically, resulting in stronger brand recall and emotional affinity.
               </p>
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <span className="text-[#c9a84c] text-xs font-bold pt-0.5">•</span>
+                  <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-white">Deep Cultural Trust</h3>
-                    <p className="text-xs text-zinc-400">Viewers establish strong emotional loyalty with regional creators and recurring ensemble casts.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Deep Cultural Trust</h3>
+                    <p className="text-xs text-[#71717a]">Viewers establish strong emotional loyalty with regional creators and recurring ensemble casts.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#c9a84c] text-xs font-bold pt-0.5">•</span>
+                  <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-white">Multi-Generational Indian Co-Viewing</h3>
-                    <p className="text-xs text-zinc-400">Our family drama narratives are co-watched by youth, parents, and family decision-makers.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Multi-Generational Indian Co-Viewing</h3>
+                    <p className="text-xs text-[#71717a]">Our family drama narratives are co-watched by youth, parents, and family decision-makers.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <span className="text-[#c9a84c] text-xs font-bold pt-0.5">•</span>
+                  <span className="text-[#9e7f2b] text-xs font-bold pt-0.5">•</span>
                   <div>
-                    <h3 className="text-xs md:text-sm font-semibold text-white">Tier 1 &amp; Tier 2 Purchasing Power</h3>
-                    <p className="text-xs text-zinc-400">Direct exposure in Maharashtra&apos;s active consumer markets including Mumbai, Pune, Nashik, and semi-urban hubs.</p>
+                    <h3 className="text-xs md:text-sm font-semibold text-[#18181b]">Tier 1 &amp; Tier 2 Purchasing Power</h3>
+                    <p className="text-xs text-[#71717a]">Direct exposure in Maharashtra&apos;s active consumer markets including Mumbai, Pune, Nashik, and semi-urban hubs.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#121215] border border-white/[0.08] rounded-2xl p-6">
-              <h3 className="text-sm font-semibold text-white mb-5 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c]" />
+            <div className="lg:col-span-5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-2xl p-6">
+              <h3 className="text-sm font-semibold text-[#18181b] mb-5 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#9e7f2b]" />
                 Primary Audience Market
               </h3>
 
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-zinc-300">Marathi Language Content</span>
-                    <span className="text-[#c9a84c] font-mono text-[11px]">Primary Core</span>
+                    <span className="text-[#18181b]">Marathi Language Content</span>
+                    <span className="text-[#9e7f2b] font-mono text-[11px]">Primary Core</span>
                   </div>
-                  <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#c9a84c] to-[#dfc17b] rounded-full" style={{ width: '85%' }} />
+                  <div className="w-full h-1.5 bg-[#e8e6e1] rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-[#9e7f2b] to-[#c9a84c] rounded-full" style={{ width: '85%' }} />
                   </div>
-                  <p className="text-[11px] text-zinc-500 mt-1">Deep penetration across urban &amp; semi-urban Maharashtra</p>
+                  <p className="text-[11px] text-[#71717a] mt-1">Deep penetration across urban &amp; semi-urban Maharashtra</p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-zinc-300">Hindi Language Content</span>
-                    <span className="text-zinc-400 font-mono text-[11px]">Pan-India Appeal</span>
+                    <span className="text-[#18181b]">Hindi Language Content</span>
+                    <span className="text-[#71717a] font-mono text-[11px]">Pan-India Appeal</span>
                   </div>
-                  <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                    <div className="h-full bg-zinc-400 rounded-full" style={{ width: '65%' }} />
+                  <div className="w-full h-1.5 bg-[#e8e6e1] rounded-full overflow-hidden">
+                    <div className="h-full bg-[#71717a] rounded-full" style={{ width: '65%' }} />
                   </div>
-                  <p className="text-[11px] text-zinc-500 mt-1">Wide reach across Hindi-speaking states</p>
+                  <p className="text-[11px] text-[#71717a] mt-1">Wide reach across Hindi-speaking states</p>
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.06]">
-                  <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">Key Formats</p>
+                <div className="pt-4 border-t border-[#e8e6e1]">
+                  <p className="text-[11px] uppercase tracking-wider text-[#71717a] font-semibold mb-2">Key Formats</p>
                   <div className="flex flex-wrap gap-1.5">
                     {['Web Series', 'Short Films', 'Vertical Shorts & Reels', 'Music Videos', 'Brand Commercials'].map(tag => (
-                      <span key={tag} className="text-[11px] px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.08] text-zinc-300">
+                      <span key={tag} className="text-[11px] px-2.5 py-1 rounded bg-white border border-[#e8e6e1] text-[#18181b]">
                         {tag}
                       </span>
                     ))}
@@ -203,12 +202,12 @@ export default function BrandCollaborationsPage() {
         </div>
       </section>
 
-      {/* ── 4–8. BRAND COLLABORATION OPPORTUNITIES ── */}
-      <section id="opportunities" className="py-16 md:py-20 bg-[#0e0e11] border-y border-white/[0.08]">
+      {/* ── 4–8. BRAND COLLABORATION OPPORTUNITIES (LIGHT SECTION) ── */}
+      <section id="opportunities" className="bg-[#f8f7f4] text-[#18181b] py-16 md:py-20 border-b border-[#e8e6e1]">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="max-w-xl mb-10">
-            <p className="text-label text-[#c9a84c] mb-1">Collaboration Formats</p>
-            <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
+            <p className="text-label-dark mb-1">Collaboration Formats</p>
+            <h2 className="text-2xl md:text-3xl font-semibold text-[#18181b] tracking-tight">
               Opportunities for Brands &amp; Agencies
             </h2>
           </div>
@@ -218,7 +217,7 @@ export default function BrandCollaborationsPage() {
               {
                 icon: '📱',
                 title: 'Social Media Promotions',
-                desc: 'Targeted Instagram and Facebook promotions leveraging 600K+ combined followers. Co-authored reels, promotional posts, and interactive story campaigns.',
+                desc: 'Targeted Instagram and Facebook promotions leveraging 480K+ combined Meta followers. Co-authored reels, promotional posts, and interactive story campaigns.',
                 points: ['Co-authored Instagram Reels', 'Facebook video campaigns', 'Creator endorsements & shoutouts'],
               },
               {
@@ -252,11 +251,11 @@ export default function BrandCollaborationsPage() {
                 points: ['Digital ad commercials (DVC)', 'Corporate identity & founder films', 'Product launch & showcase assets'],
               },
             ].map(item => (
-              <div key={item.title} className="p-5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-[#c9a84c]/30 transition-all">
+              <div key={item.title} className="p-5 rounded-xl bg-white border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] transition-all">
                 <div className="text-xl mb-3">{item.icon}</div>
-                <h3 className="text-sm font-semibold text-white mb-2">{item.title}</h3>
-                <p className="text-xs text-zinc-400 leading-relaxed mb-4">{item.desc}</p>
-                <ul className="text-[11px] text-zinc-500 space-y-1 pt-3 border-t border-white/[0.05]">
+                <h3 className="text-sm font-semibold text-[#18181b] mb-2">{item.title}</h3>
+                <p className="text-xs text-[#52525b] leading-relaxed mb-4">{item.desc}</p>
+                <ul className="text-[11px] text-[#71717a] space-y-1 pt-3 border-t border-[#e8e6e1]">
                   {item.points.map(pt => (
                     <li key={pt}>• {pt}</li>
                   ))}
@@ -267,8 +266,8 @@ export default function BrandCollaborationsPage() {
         </div>
       </section>
 
-      {/* ── 9. AUTHENTIC PRODUCTION SHOWCASE ── */}
-      <section className="py-16 md:py-20 bg-[#09090b]">
+      {/* ── 9. AUTHENTIC PRODUCTION SHOWCASE (CINEMATIC DARK FOR VIDEO CONTRAST) ── */}
+      <section className="py-16 md:py-20 bg-[#09090b] text-white">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="max-w-xl mb-10">
             <p className="text-label text-[#c9a84c] mb-1">Production Execution</p>
@@ -314,15 +313,15 @@ export default function BrandCollaborationsPage() {
         </div>
       </section>
 
-      {/* ── 10. DEDICATED BRAND ENQUIRY FORM ── */}
-      <section id="enquiry" className="py-16 md:py-24 bg-[#0e0e11] border-t border-white/[0.08]">
+      {/* ── 10. DEDICATED BRAND ENQUIRY FORM (CRISP LIGHT/CONTRAST) ── */}
+      <section id="enquiry" className="py-16 md:py-24 bg-[#f8f7f4] border-t border-[#e8e6e1]">
         <div className="max-w-4xl mx-auto px-6 md:px-10">
           <div className="text-center mb-10">
-            <p className="text-label text-[#c9a84c] mb-1">Partner With Us</p>
-            <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight mb-2">
+            <p className="text-label-dark mb-1">Partner With Us</p>
+            <h2 className="text-2xl md:text-3xl font-semibold text-[#18181b] tracking-tight mb-2">
               Brand Partnership Enquiry
             </h2>
-            <p className="text-xs md:text-sm text-zinc-400 max-w-lg mx-auto">
+            <p className="text-xs md:text-sm text-[#52525b] max-w-lg mx-auto">
               Tell us about your brand, campaign goals, and timeline. Our commercial desk will review and connect with you directly.
             </p>
           </div>
@@ -332,7 +331,7 @@ export default function BrandCollaborationsPage() {
       </section>
 
       {/* ── 11. DIRECT PARTNERSHIP DESK ── */}
-      <section className="py-12 bg-[#09090b] border-t border-white/[0.06]">
+      <section className="py-12 bg-[#09090b] border-t border-white/[0.06] text-white">
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
             <div>

@@ -4,11 +4,14 @@
 
 :root {
   --color-charcoal: #09090b;
-  --color-charcoal-surface: #111113;
-  --color-charcoal-card: #151518;
+  --color-charcoal-surface: #121215;
+  --color-light-bg: #f8f7f4;
+  --color-light-surface: #ffffff;
+  --color-light-border: #e8e6e1;
+  --color-dark-text: #18181b;
   --color-gold: #c9a84c;
+  --color-gold-dark: #9e7f2b;
   --color-gold-light: #dfc17b;
-  --color-gold-muted: #8c7335;
   --font-outfit: 'Outfit', system-ui, sans-serif;
 }
 
@@ -29,45 +32,44 @@ body {
   line-height: 1.6;
 }
 
-/* ─── Refined Typography (Balanced, Editorial, Not Bloated) ────────────────── */
+/* ─── Refined Editorial Typography ────────────────────────────────────────── */
 
 .text-cinematic {
   font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.12;
+  line-height: 1.15;
 }
 
 .text-label {
   font-size: 0.6875rem; /* 11px */
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #c9a84c;
 }
 
-.text-fluid-2xl {
-  font-size: clamp(1.875rem, 3.5vw, 2.75rem); /* ~30px to 44px */
-}
-
-.text-fluid-xl {
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem); /* ~24px to 34px */
+.text-label-dark {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9e7f2b;
 }
 
 /* ─── Muted Gold Accents ─────────────────────────────────────────────────── */
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #d4b258 0%, #ecd497 50%, #c29e40 100%);
+  background: linear-gradient(135deg, #c9a84c 0%, #dfc17b 50%, #b38d32 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.border-subtle {
-  border-color: rgba(255, 255, 255, 0.07);
-}
-
-.border-gold-subtle {
-  border-color: rgba(201, 168, 76, 0.25);
+.text-gold-gradient-dark {
+  background: linear-gradient(135deg, #9e7f2b 0%, #c9a84c 50%, #826620 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* ─── Elegant Buttons ────────────────────────────────────────────────────── */
@@ -82,28 +84,52 @@ body {
 
 .btn-gold:hover {
   opacity: 0.92;
-  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.2);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
   transform: translateY(-1px);
 }
 
 .btn-outline-gold {
-  border: 1px solid rgba(201, 168, 76, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.45);
   color: #dfc17b;
   font-weight: 500;
   transition: all 0.2s ease;
 }
 
 .btn-outline-gold:hover {
-  background: rgba(201, 168, 76, 0.08);
-  border-color: rgba(201, 168, 76, 0.7);
+  background: rgba(201, 168, 76, 0.1);
+  border-color: rgba(201, 168, 76, 0.8);
   color: #ffffff;
+}
+
+.btn-dark {
+  background: #18181b;
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-dark:hover {
+  background: #27272a;
+  transform: translateY(-1px);
+}
+
+.btn-outline-dark {
+  border: 1px solid #d4d4d8;
+  color: #18181b;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-dark:hover {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: #71717a;
 }
 
 /* ─── Section Divider ─────────────────────────────────────────────────────── */
 
 .section-divider-gold {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.25), transparent);
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────────────────────── */

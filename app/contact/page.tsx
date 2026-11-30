@@ -92,12 +92,12 @@ export default function ContactPage() {
                   Instagram (300K+)
                 </a>
                 <a
-                  href="https://www.facebook.com/share/1G6cE8i68Z/"
+                  href="https://www.facebook.com/justrealfilms/followers/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-zinc-400 hover:text-white hover:border-blue-500 transition-colors"
                 >
-                  Facebook (300K+)
+                  Facebook (183K)
                 </a>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function ContactPage() {
                 <p className="text-label text-[#c9a84c] mb-1">Advertisers &amp; Agencies</p>
                 <h3 className="text-white font-semibold text-lg mb-2">Brand Collaborations</h3>
                 <p className="text-zinc-400 text-xs leading-relaxed mb-4">
-                  Explore sponsored entertainment, product placements, and digital promotional campaigns reaching 100K+ on YouTube and 600K+ on Meta platforms.
+                  Explore sponsored entertainment, product placements, and digital promotional campaigns reaching 100K+ on YouTube and 480K+ on Meta platforms.
                 </p>
               </div>
               <Link
