@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'JR Films India — Film Production & Brand Collaborations',
     description: 'Stories that connect. Brands that grow. Partner with JR Films India for brand collaborations, film production and digital media campaigns.',
-    images: [{ url: '/jrf-logo.png', width: 400, height: 254, alt: 'JR Films India' }],
+    images: [{ url: '/jrf-brand-logo.jpg', width: 1024, height: 576, alt: 'JR Films India' }],
   },
 }
 

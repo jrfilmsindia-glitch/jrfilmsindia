@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/jrf-logo.png",
-        width: 400,
-        height: 254,
-        alt: "JR Films India Logo",
+        url: "/jrf-brand-logo.jpg",
+        width: 1024,
+        height: 576,
+        alt: "JR Films India",
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JR Films India — Film Production & Brand Collaborations",
     description: "Creative storytelling, professional video production, and high-impact brand partnerships across India.",
-    images: ["/jrf-logo.png"],
+    images: ["/jrf-brand-logo.jpg"],
   },
   verification: {
     google: "U0UsBQQQqowkT4OAqjXl6bTU0qOuc5LfAs6-4McjPYM",
