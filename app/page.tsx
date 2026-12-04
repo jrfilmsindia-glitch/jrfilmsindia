@@ -90,7 +90,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
-    <main className="min-h-screen bg-[#09090b]">
+    <main className="min-h-screen">
       <Navbar />
 
       {/* ── SECTION 1: Cinematic Hero ── */}
