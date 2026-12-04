@@ -148,43 +148,44 @@ export default async function HomePage() {
             </div>
 
             {/* Right Column: Featured Production Visual */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 border border-white/10 group">
-                {/* Main large image */}
-                <div className="relative aspect-[16/10] w-full bg-[#0d0d10]">
+            <div className="lg:col-span-6 flex flex-col gap-3">
+
+              {/* Main featured card */}
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/70 border border-white/10 group cursor-pointer">
+                <div className="relative aspect-[16/9] w-full bg-[#0d0d10]">
                   <Image
                     src={studioReelThumb}
                     alt="JR Films India — Featured Production"
                     fill
                     priority
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                  {/* Cinematic gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                  {/* Cinematic overlays */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
 
-                  {/* Top badge */}
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 bg-black/70 backdrop-blur-sm text-[11px] font-semibold text-[#dfc17b] border border-[#c9a84c]/40 px-3 py-1.5 rounded-full">
+                  {/* Top row */}
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md text-[10px] font-semibold text-[#dfc17b] border border-[#c9a84c]/30 px-2.5 py-1 rounded-full">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c] animate-pulse" />
                       Original Production
+                    </span>
+                    <span className="bg-black/60 backdrop-blur-md text-[10px] text-zinc-400 px-2.5 py-1 rounded-full border border-white/10">
+                      Marathi · Web Series
                     </span>
                   </div>
 
                   {/* Bottom info */}
                   <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <p className="text-[10px] uppercase tracking-widest text-[#c9a84c] font-semibold mb-1">Featured Work</p>
-                    <h3 className="text-white text-lg font-bold mb-3 leading-tight">
-                      Patharakha<br />
-                      <span className="text-zinc-400 text-sm font-normal">Web Series · Marathi Drama</span>
+                    <p className="text-[9px] uppercase tracking-[0.2em] text-[#c9a84c] font-semibold mb-1.5">Featured Production</p>
+                    <h3 className="text-white text-xl font-bold leading-tight mb-3">
+                      Patharakha
+                      <span className="block text-zinc-400 text-sm font-normal mt-0.5">Web Series · Regional Drama · 2024</span>
                     </h3>
                     <div className="flex items-center gap-3">
-                      <Link
-                        href="/explore"
-                        className="btn-gold text-xs font-semibold px-5 py-2.5 rounded-lg inline-flex items-center gap-2"
-                      >
-                        View Our Work
+                      <Link href="/explore" className="btn-gold text-xs font-semibold px-5 py-2 rounded-lg inline-flex items-center gap-1.5">
+                        View All Work
                         <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
                           <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
                         </svg>
@@ -195,21 +196,30 @@ export default async function HomePage() {
                     </div>
                   </div>
                 </div>
-
-                {/* 3 service tags below */}
-                <div className="bg-[#111113] border-t border-white/[0.06] grid grid-cols-3 divide-x divide-white/[0.06]">
-                  {[
-                    { label: 'Brand Films', sub: 'Commercials & TVCs' },
-                    { label: 'Web Series', sub: 'Drama & Thriller' },
-                    { label: 'Music Videos', sub: 'Artists & Labels' },
-                  ].map(item => (
-                    <div key={item.label} className="px-4 py-3 text-center">
-                      <p className="text-white text-[11px] font-semibold">{item.label}</p>
-                      <p className="text-zinc-500 text-[10px] mt-0.5">{item.sub}</p>
-                    </div>
-                  ))}
-                </div>
               </div>
+
+              {/* Two smaller thumbnails */}
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { src: filmThumb, label: 'Short Film', title: 'Doghat Tisari', cat: 'Marathi · Drama' },
+                  { src: genreThumb, label: 'Web Series', title: 'School Ghost', cat: 'Horror · Comedy' },
+                ].map(item => (
+                  <Link key={item.title} href="/explore" className="relative rounded-xl overflow-hidden border border-white/10 group block">
+                    <div className="relative aspect-video bg-[#0d0d10]">
+                      <Image src={item.src} alt={item.title} fill className="object-cover object-center group-hover:scale-105 transition-transform duration-500" sizes="25vw" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                      <div className="absolute top-2 left-2">
+                        <span className="text-[9px] font-semibold text-[#dfc17b] bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded-full border border-[#c9a84c]/20">{item.label}</span>
+                      </div>
+                      <div className="absolute bottom-2 left-2 right-2">
+                        <p className="text-white text-xs font-semibold leading-tight">{item.title}</p>
+                        <p className="text-zinc-500 text-[10px]">{item.cat}</p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
             </div>
 
           </div>
@@ -507,7 +517,7 @@ export default async function HomePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            [
+            {[
               {
                 quote: "We integrated our product into one of their Marathi web series episodes and the response was incredible. The audience engagement was genuine and our brand recall shot up among the Maharashtra demographic. Would highly recommend for regional brand campaigns.",
                 name: "Priya Deshmukh",
