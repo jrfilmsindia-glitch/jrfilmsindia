@@ -23,8 +23,12 @@ html {
 }
 
 body {
-  background-color: var(--color-charcoal);
-  color: #e4e4e7;
+  background-color: #f5f1ea;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(201, 168, 76, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgba(201, 168, 76, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+  color: #18181b;
   font-family: var(--font-outfit), system-ui, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
@@ -89,16 +93,16 @@ body {
 }
 
 .btn-outline-gold {
-  border: 1px solid rgba(201, 168, 76, 0.45);
-  color: #dfc17b;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  color: #9e7f2b;
   font-weight: 500;
   transition: all 0.2s ease;
 }
 
 .btn-outline-gold:hover {
-  background: rgba(201, 168, 76, 0.1);
-  border-color: rgba(201, 168, 76, 0.8);
-  color: #ffffff;
+  background: rgba(201, 168, 76, 0.12);
+  border-color: rgba(201, 168, 76, 0.9);
+  color: #7a6020;
 }
 
 .btn-dark {
@@ -123,6 +127,40 @@ body {
 .btn-outline-dark:hover {
   background: rgba(0, 0, 0, 0.04);
   border-color: #71717a;
+}
+
+/* ─── Glass Morphism ─────────────────────────────────────────────────────── */
+
+.glass {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.glass-nav {
+  background: rgba(250, 247, 242, 0.85);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
 }
 
 /* ─── Section Divider ─────────────────────────────────────────────────────── */

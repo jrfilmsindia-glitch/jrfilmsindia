@@ -93,10 +93,11 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#09090b]">
       <Navbar />
 
-      {/* ── SECTION 1: Cinematic Hero with PROMINENT, VIBRANT Hero Banner ── */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-[#09090b] via-[#111114] to-[#09090b]">
-        {/* Subtle warm glow in background */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-[#c9a84c]/6 blur-[140px] pointer-events-none" />
+      {/* ── SECTION 1: Cinematic Hero ── */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+        {/* Warm ambient glows for glass depth */}
+        <div className="absolute top-0 left-1/4 w-[700px] h-[500px] rounded-full bg-[#c9a84c]/10 blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[400px] rounded-full bg-[#c9a84c]/7 blur-[100px] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -105,24 +106,24 @@ export default async function HomePage() {
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 mb-4">
                 <span className="w-2 h-2 rounded-full bg-[#c9a84c]" />
-                <span className="text-[11px] tracking-[0.22em] uppercase font-semibold text-[#dfc17b]">
+                <span className="text-[11px] tracking-[0.22em] uppercase font-semibold text-[#9e7f2b]">
                   Film Production · Digital Media House
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-white tracking-tight leading-[1.14] mb-4">
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold text-zinc-900 tracking-tight leading-[1.14] mb-4">
                 Stories That Connect.<br />
-                <span className="text-gold-gradient font-normal italic">Brands That Grow.</span>
+                <span className="text-gold-gradient-dark font-normal italic">Brands That Grow.</span>
               </h1>
 
-              <p className="text-zinc-300 text-sm md:text-base leading-relaxed mb-6 max-w-lg">
+              <p className="text-zinc-600 text-sm md:text-base leading-relaxed mb-6 max-w-lg">
                 JR Films India brings together creative storytelling, professional film production and digital media distribution to create meaningful connections between brands and audiences.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 mb-8">
                 <Link
                   href="/brand-collaborations"
-                  className="btn-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-semibold inline-flex items-center gap-2 shadow-md"
+                  className="btn-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-semibold inline-flex items-center gap-2 shadow-md shadow-amber-200/60"
                 >
                   Partner With Us
                   <svg viewBox="0 0 16 16" fill="currentColor" className="w-3.5 h-3.5">
@@ -131,19 +132,19 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/explore"
-                  className="btn-outline-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium"
+                  className="glass px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium text-zinc-700 hover:text-zinc-900 transition-all"
                 >
                   Explore Our Work
                 </Link>
               </div>
 
               {/* Minimal info strip */}
-              <div className="pt-4 border-t border-white/10 flex items-center gap-3 text-xs text-zinc-400">
+              <div className="pt-4 border-t border-zinc-200 flex items-center gap-3 text-xs text-zinc-500">
                 <span>Mumbai, India</span>
-                <span className="w-1 h-1 rounded-full bg-zinc-600" />
+                <span className="w-1 h-1 rounded-full bg-zinc-300" />
                 <span>Marathi &amp; Hindi Originals</span>
-                <span className="w-1 h-1 rounded-full bg-zinc-600" />
-                <span className="text-[#dfc17b] font-medium">580K+ Total Platform Followers</span>
+                <span className="w-1 h-1 rounded-full bg-zinc-300" />
+                <span className="text-[#9e7f2b] font-semibold">580K+ Total Platform Followers</span>
               </div>
             </div>
 
@@ -151,7 +152,7 @@ export default async function HomePage() {
             <div className="lg:col-span-6 flex flex-col gap-3">
 
               {/* Main featured card */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/70 border border-white/10 group cursor-pointer">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-amber-900/20 ring-1 ring-black/5 group cursor-pointer">
                 <div className="relative aspect-[16/9] w-full bg-[#0d0d10]">
                   <Image
                     src={studioReelThumb}
@@ -226,9 +227,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 2: Audience Reach (BRIGHT/LIGHT SECTION FOR READABILITY & PRESTIGE) ── */}
-      <section className="bg-[#f8f7f4] text-[#18181b] py-14 md:py-20 border-y border-[#e8e6e1]">
-        <div className="max-w-6xl mx-auto px-6 md:px-10">
+      {/* ── SECTION 2: Audience Reach ── */}
+      <section className="text-[#18181b] py-14 md:py-20 border-y border-[#e8e6e1]/60 relative">
+        <div className="absolute inset-0 bg-white/50 backdrop-blur-sm" />
+        <div className="max-w-6xl mx-auto px-6 md:px-10 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#e8e6e1]">
             <div>
               <p className="text-label-dark mb-1">Established Reach</p>
@@ -243,7 +245,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {/* YouTube */}
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] hover:shadow-md transition-all group">
+            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -277,7 +279,7 @@ export default async function HomePage() {
             </div>
 
             {/* Instagram */}
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] hover:shadow-md transition-all group">
+            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
@@ -311,7 +313,7 @@ export default async function HomePage() {
             </div>
 
             {/* Facebook */}
-            <div className="bg-white rounded-2xl p-6 border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] hover:shadow-md transition-all group">
+            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -347,8 +349,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 3: Brand Collaborations (CRISP LIGHT SECTION) ── */}
-      <section className="bg-white text-[#18181b] py-16 md:py-24 border-b border-[#e8e6e1]">
+      {/* ── SECTION 3: Brand Collaborations ── */}
+      <section className="text-[#18181b] py-16 md:py-24 border-b border-[#e8e6e1]/60">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             
@@ -396,8 +398,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 4: Production Services (CRISP LIGHT SECTION) ── */}
-      <section className="bg-[#f8f7f4] text-[#18181b] py-16 md:py-20 border-b border-[#e8e6e1]">
+      {/* ── SECTION 4: Production Services ── */}
+      <section className="text-[#18181b] py-16 md:py-20 border-b border-[#e8e6e1]/60">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -424,7 +426,7 @@ export default async function HomePage() {
             ].map(svc => (
               <div
                 key={svc.name}
-                className="p-4 rounded-xl bg-white border border-[#e8e6e1] shadow-sm hover:border-[#c9a84c] transition-all duration-200"
+                className="p-4 rounded-xl glass-card hover:shadow-md hover:shadow-amber-100/60 transition-all duration-200"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-[#9e7f2b] mb-3" />
                 <h3 className="text-sm font-semibold text-[#18181b] mb-1">{svc.name}</h3>
@@ -436,15 +438,15 @@ export default async function HomePage() {
       </section>
 
       {/* ── SECTION 5: Selected Projects / Entertainment Portfolio ── */}
-      <section className="py-16 md:py-24 bg-[#09090b] text-white">
+      <section className="py-16 md:py-24 border-y border-[#e8e6e1]" style={{background: 'linear-gradient(180deg, #f5f1ea 0%, #ede9e0 100%)'}}>
         <div className="max-w-6xl mx-auto px-6 md:px-10 mb-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="text-label text-[#c9a84c] mb-1">Entertainment Portfolio</p>
-              <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">
+              <p className="text-label-dark mb-1">Entertainment Portfolio</p>
+              <h2 className="text-2xl md:text-3xl font-semibold text-zinc-900 tracking-tight">
                 Selected Projects &amp; Original Productions
               </h2>
-              <p className="text-xs text-zinc-400 mt-1 max-w-lg">
+              <p className="text-xs text-zinc-500 mt-1 max-w-lg">
                 Our proven storytelling track record across original films, web series, and digital video productions.
               </p>
             </div>
@@ -476,8 +478,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 6: Why Work With JR Films (CRISP LIGHT SECTION) ── */}
-      <section className="bg-white text-[#18181b] py-16 md:py-20 border-y border-[#e8e6e1]">
+      {/* ── SECTION 6: Why Work With JR Films ── */}
+      <section className="text-[#18181b] py-16 md:py-20 border-y border-[#e8e6e1]/60">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="max-w-2xl mb-10">
             <p className="text-label-dark mb-1">Why JR Films</p>
@@ -495,7 +497,7 @@ export default async function HomePage() {
               { title: 'Multi-Platform Distribution', desc: 'Simultaneous distribution across YouTube, Meta platforms, and dedicated digital channels for maximum visibility.' },
               { title: 'Creative Campaign Development', desc: 'Strategic ideation from brief to final cut, delivering polished video assets that support your commercial objectives.' },
             ].map((r, i) => (
-              <div key={r.title} className="p-5 rounded-xl bg-[#f8f7f4] border border-[#e8e6e1]">
+              <div key={r.title} className="p-5 rounded-xl glass-card hover:shadow-md hover:shadow-amber-100/50 transition-all duration-200">
                 <div className="text-xs font-mono font-bold text-[#9e7f2b] mb-2">
                   0{i + 1}
                 </div>
@@ -508,7 +510,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── SECTION 7: Testimonials ── */}
-      <section className="bg-[#f8f7f4] text-[#18181b] py-16 md:py-20 border-y border-[#e8e6e1]">
+      <section className="text-[#18181b] py-16 md:py-20 border-y border-[#e8e6e1]/60">
         <div className="max-w-6xl mx-auto px-6 md:px-10">
           <div className="mb-10">
             <p className="text-label-dark mb-1">Client Stories</p>
@@ -534,7 +536,7 @@ export default async function HomePage() {
                 company: "Independent Artist · Mumbai",
               },
             ].map((t) => (
-              <div key={t.name} className="bg-white rounded-2xl p-6 border border-[#e8e6e1] shadow-sm flex flex-col gap-4">
+              <div key={t.name} className="glass-card rounded-2xl p-6 flex flex-col gap-4 hover:shadow-lg hover:shadow-amber-100/50 transition-all duration-300">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 fill-[#c9a84c]" viewBox="0 0 20 20">
@@ -543,7 +545,7 @@ export default async function HomePage() {
                   ))}
                 </div>
                 <p className="text-[#52525b] text-sm leading-relaxed flex-1">&ldquo;{t.quote}&rdquo;</p>
-                <div className="pt-3 border-t border-[#e8e6e1]">
+                <div className="pt-3 border-t border-black/[0.06]">
                   <p className="text-sm font-semibold text-[#18181b]">{t.name}</p>
                   <p className="text-xs text-[#71717a]">{t.company}</p>
                 </div>
@@ -566,31 +568,37 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── SECTION 8: Final CTA (CINEMATIC DARK) ── */}
-      <section className="py-20 md:py-28 bg-[#09090b] text-center text-white">
-        <div className="max-w-2xl mx-auto px-6">
-          <p className="text-label text-[#c9a84c] mb-3">Get in Touch</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4 leading-tight">
-            Let&apos;s Create Something That Matters.
-          </h2>
-          <p className="text-zinc-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
-            Whether you are looking for a creative production partner or exploring brand collaboration opportunities, JR Films is ready to work with you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              href="/brand-collaborations#enquiry"
-              className="btn-gold px-6 py-3 rounded-lg text-xs md:text-sm font-semibold shadow-md"
-            >
-              Discuss a Brand Collaboration
-            </Link>
-            <Link
-              href="/start-a-project"
-              className="btn-outline-gold px-6 py-3 rounded-lg text-xs md:text-sm font-medium"
-            >
-              Start a Production Project
-            </Link>
+      {/* ── SECTION 8: Final CTA ── */}
+      <section className="py-20 md:py-28 text-center relative overflow-hidden">
+        {/* Ambient glow behind glass card */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#f5f1ea] via-[#ede8dc] to-[#f5f1ea]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[#c9a84c]/12 blur-[100px] pointer-events-none" />
+        <div className="max-w-2xl mx-auto px-6 relative z-10">
+          {/* Glass CTA card */}
+          <div className="glass-strong rounded-3xl px-8 py-12 md:py-14">
+            <p className="text-label-dark mb-3">Get in Touch</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-zinc-900 tracking-tight mb-4 leading-tight">
+              Let&apos;s Create Something That Matters.
+            </h2>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
+              Whether you are looking for a creative production partner or exploring brand collaboration opportunities, JR Films is ready to work with you.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link
+                href="/brand-collaborations#enquiry"
+                className="btn-gold px-6 py-3 rounded-xl text-xs md:text-sm font-semibold shadow-md shadow-amber-200/60"
+              >
+                Discuss a Brand Collaboration
+              </Link>
+              <Link
+                href="/start-a-project"
+                className="glass px-6 py-3 rounded-xl text-xs md:text-sm font-medium text-zinc-700 hover:text-zinc-900 transition-all"
+              >
+                Start a Production Project
+              </Link>
+            </div>
+            <p className="text-zinc-400 text-xs mt-6">Mumbai, India · jrftunetalkies@gmail.com</p>
           </div>
-          <p className="text-zinc-500 text-xs mt-6">Mumbai, India · jrftunetalkies@gmail.com</p>
         </div>
       </section>
 
