@@ -5,7 +5,7 @@
 :root {
   --color-charcoal: #09090b;
   --color-charcoal-surface: #121215;
-  --color-light-bg: #f8f7f4;
+  --color-light-bg: #faf8f5;
   --color-light-surface: #ffffff;
   --color-light-border: #e8e6e1;
   --color-dark-text: #18181b;
@@ -13,6 +13,26 @@
   --color-gold-dark: #9e7f2b;
   --color-gold-light: #dfc17b;
   --font-outfit: 'Outfit', system-ui, sans-serif;
+
+  /* Fluid typography */
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.17vw, 0.9375rem);
+  --text-base: clamp(0.9375rem, 0.88rem + 0.29vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.63vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -23,12 +43,7 @@ html {
 }
 
 body {
-  background-color: #f4efe4;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 10% 5%,  rgba(201, 168, 76, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 95%, rgba(201, 168, 76, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 60% 40%, rgba(220, 190, 110, 0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 30% at 30% 75%, rgba(180, 140, 60, 0.08) 0%, transparent 60%);
+  background-color: #faf8f5;
   color: #18181b;
   font-family: var(--font-outfit), system-ui, sans-serif;
   min-height: 100vh;
@@ -130,80 +145,86 @@ body {
   border-color: #71717a;
 }
 
-/* ─── Glass Morphism ─────────────────────────────────────────────────────── */
+/* ─── Elevation Scale (skill: use shadows not glass for most cards) ─────── */
 
-/* Subtle button-level glass */
+.elevation-1 {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+.elevation-2 {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+}
+.elevation-3 {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.09), 0 3px 6px rgba(0,0,0,0.05);
+}
+.elevation-hover {
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+.elevation-hover:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.11), 0 4px 8px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+/* ─── Glass — used SPARINGLY: navbar, hero panel, CTA only ──────────────── */
+
+/* Button-level (secondary CTAs) */
 .glass {
-  background: rgba(250, 247, 240, 0.60);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.90);
-}
-
-/* Card-level frosted glass */
-.glass-card {
-  background: rgba(250, 247, 240, 0.58);
-  backdrop-filter: blur(16px) saturate(200%);
-  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.60);
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.06),
-    0 1px 3px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.90);
 }
 
-/* Heavy frosted — CTA card, modals */
+/* Legacy alias — only used on 2 card areas, now minimal */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Heavy frosted — CTA section only */
 .glass-strong {
-  background: rgba(252, 249, 243, 0.82);
-  backdrop-filter: blur(32px) saturate(220%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.70);
   box-shadow:
-    0 16px 48px rgba(0, 0, 0, 0.09),
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 24px 64px rgba(0, 0, 0, 0.10),
+    0 4px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
-/* Navbar — warm-tinted, slightly more opaque */
+/* Navbar — glass only after scroll */
 .glass-nav {
-  background: rgba(248, 244, 236, 0.88);
+  background: rgba(250, 248, 245, 0.92);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(201, 168, 76, 0.14);
-  box-shadow:
-    0 1px 24px rgba(0, 0, 0, 0.07),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.60);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
 }
 
-/* Liquid Glass — Apple visionOS-style refraction (hero feature card) */
+/* Hero panel — the ONE place with true glass-liquid */
 .glass-liquid {
-  background: rgba(250, 247, 240, 0.52);
-  backdrop-filter: blur(20px) saturate(220%);
-  -webkit-backdrop-filter: blur(20px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.60);
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.10),
-    0 4px 8px rgba(0, 0, 0, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(201, 168, 76, 0.12);
+    0 24px 60px rgba(0, 0, 0, 0.10),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(201, 168, 76, 0.10);
   position: relative;
   overflow: hidden;
 }
-
-/* Liquid glass shimmer overlay */
 .glass-liquid::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 40%,
-    rgba(201, 168, 76, 0.06) 70%,
-    rgba(255, 255, 255, 0.10) 100%
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.20) 0%,
+    rgba(255,255,255,0.04) 50%,
+    rgba(201,168,76,0.05) 100%
   );
   pointer-events: none;
   z-index: 1;

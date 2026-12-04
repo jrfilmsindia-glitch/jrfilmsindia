@@ -255,7 +255,7 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {/* YouTube */}
-            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
+            <div className="bg-white rounded-2xl p-6 elevation-2 elevation-hover group border border-zinc-100">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -289,7 +289,7 @@ export default async function HomePage() {
             </div>
 
             {/* Instagram */}
-            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
+            <div className="bg-white rounded-2xl p-6 elevation-2 elevation-hover group border border-zinc-100">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
@@ -323,7 +323,7 @@ export default async function HomePage() {
             </div>
 
             {/* Facebook */}
-            <div className="glass-card rounded-2xl p-6 hover:shadow-lg hover:shadow-amber-100/60 transition-all duration-300 group">
+            <div className="bg-white rounded-2xl p-6 elevation-2 elevation-hover group border border-zinc-100">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -436,7 +436,7 @@ export default async function HomePage() {
             ].map(svc => (
               <div
                 key={svc.name}
-                className="p-4 rounded-xl glass-card hover:shadow-md hover:shadow-amber-100/60 transition-all duration-200"
+                className="p-4 rounded-xl bg-white border border-zinc-100 elevation-1 elevation-hover"
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-[#9e7f2b] mb-3" />
                 <h3 className="text-sm font-semibold text-[#18181b] mb-1">{svc.name}</h3>
@@ -507,7 +507,7 @@ export default async function HomePage() {
               { title: 'Multi-Platform Distribution', desc: 'Simultaneous distribution across YouTube, Meta platforms, and dedicated digital channels for maximum visibility.' },
               { title: 'Creative Campaign Development', desc: 'Strategic ideation from brief to final cut, delivering polished video assets that support your commercial objectives.' },
             ].map((r, i) => (
-              <div key={r.title} className="p-5 rounded-xl glass-card hover:shadow-md hover:shadow-amber-100/50 transition-all duration-200">
+              <div key={r.title} className="p-5 rounded-xl bg-white border border-zinc-100 elevation-2 elevation-hover">
                 <div className="text-xs font-mono font-bold text-[#9e7f2b] mb-2">
                   0{i + 1}
                 </div>
@@ -546,7 +546,7 @@ export default async function HomePage() {
                 company: "Independent Artist · Mumbai",
               },
             ].map((t) => (
-              <div key={t.name} className="glass-card rounded-2xl p-6 flex flex-col gap-4 hover:shadow-lg hover:shadow-amber-100/50 transition-all duration-300">
+              <div key={t.name} className="bg-white rounded-2xl p-6 flex flex-col gap-4 elevation-2 elevation-hover border border-zinc-100">
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 fill-[#c9a84c]" viewBox="0 0 20 20">
