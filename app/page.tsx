@@ -90,6 +90,16 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      {/* SVG filter for Liquid Glass refraction effect */}
+      <svg className="absolute w-0 h-0 overflow-hidden" aria-hidden="true">
+        <defs>
+          <filter id="liquid-glass" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+            <feComposite in="displaced" in2="SourceGraphic" operator="in" />
+          </filter>
+        </defs>
+      </svg>
     <main className="min-h-screen">
       <Navbar />
 
@@ -149,7 +159,7 @@ export default async function HomePage() {
             </div>
 
             {/* Right Column: Featured Production Visual */}
-            <div className="lg:col-span-6 flex flex-col gap-3">
+            <div className="lg:col-span-6 flex flex-col gap-3 glass-liquid rounded-2xl p-3">
 
               {/* Main featured card */}
               <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-amber-900/20 ring-1 ring-black/5 group cursor-pointer">
@@ -205,7 +215,7 @@ export default async function HomePage() {
                   { src: filmThumb, label: 'Short Film', title: 'Doghat Tisari', cat: 'Marathi · Drama' },
                   { src: genreThumb, label: 'Web Series', title: 'School Ghost', cat: 'Horror · Comedy' },
                 ].map(item => (
-                  <Link key={item.title} href="/explore" className="relative rounded-xl overflow-hidden border border-white/10 group block">
+                  <Link key={item.title} href="/explore" className="relative rounded-xl overflow-hidden ring-1 ring-black/5 shadow-md shadow-amber-900/10 group block">
                     <div className="relative aspect-video bg-[#0d0d10]">
                       <Image src={item.src} alt={item.title} fill className="object-cover object-center group-hover:scale-105 transition-transform duration-500" sizes="25vw" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
