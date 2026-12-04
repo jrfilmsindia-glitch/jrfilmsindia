@@ -50,6 +50,9 @@ export const metadata: Metadata = {
     description: "Creative storytelling, professional video production, and high-impact brand partnerships across India.",
     images: ["/jrf-logo.png"],
   },
+  verification: {
+    google: "U0UsBQQQqowkT4OAqjXl6bTU0qOuc5LfAs6-4McjPYM",
+  },
 }
 
 export default function RootLayout({
