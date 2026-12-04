@@ -52,7 +52,7 @@ export default function Footer() {
                   ['/brand-collaborations#enquiry', 'Partner With Us'],
                   ['/start-a-project', 'Start a Project'],
                   ['/services', 'Production Services'],
-                  ['/our-work', 'Our Work'],
+                  ['/explore', 'Our Work'],
                 ] as [string, string][]).map(([href, label]) => (
                   <li key={href}>
                     <Link href={href} className="text-zinc-500 text-sm hover:text-[#c9a84c] transition-colors duration-150">{label}</Link>
@@ -69,7 +69,7 @@ export default function Footer() {
                   ['/', 'Home'],
                   ['/about', 'About Us'],
                   ['/services', 'Production Services'],
-                  ['/our-work', 'Our Work'],
+                  ['/explore', 'Our Work'],
                   ['/team', 'Our Team'],
                   ['/contact', 'Contact'],
                 ] as [string, string][]).map(([href, label]) => (

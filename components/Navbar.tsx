@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { href: '/about',                 label: 'About Us' },
   { href: '/brand-collaborations',  label: 'Brand Collaborations' },
   { href: '/services',              label: 'Production Services' },
-  { href: '/our-work',              label: 'Our Work' },
+  { href: '/explore',              label: 'Our Work' },
   { href: '/contact',               label: 'Contact' },
 ]
 

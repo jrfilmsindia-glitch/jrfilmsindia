@@ -71,7 +71,25 @@ export default async function HomePage() {
     .sort((a, b) => (b.view_count || 0) - (a.view_count || 0))
     .slice(0, 12)
 
+  const orgSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'JR Films India',
+    url: 'https://www.jrfilmsindia.com',
+    logo: 'https://www.jrfilmsindia.com/jrf-logo.png',
+    description: 'JR Films India is a premium film production house and digital media company based in Mumbai, India. We create original films, web series, branded content and digital campaigns.',
+    address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
+    sameAs: [
+      'https://www.youtube.com/@JR_Films2023',
+      'https://www.instagram.com/jrfilms_india',
+      'https://www.facebook.com/JRFilmsIndia',
+    ],
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', url: 'https://www.jrfilmsindia.com/contact' },
+  }
+
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
     <main className="min-h-screen bg-[#09090b]">
       <Navbar />
 
@@ -112,7 +130,7 @@ export default async function HomePage() {
                   </svg>
                 </Link>
                 <Link
-                  href="/our-work"
+                  href="/explore"
                   className="btn-outline-gold px-6 py-2.5 rounded-lg text-xs md:text-sm font-medium"
                 >
                   Explore Our Work
@@ -171,7 +189,7 @@ export default async function HomePage() {
 
                     {/* Center Action */}
                     <Link
-                      href="/our-work"
+                      href="/explore"
                       className="absolute inset-0 flex items-center justify-center group/action"
                       aria-label="Explore Our Work"
                     >
@@ -194,7 +212,7 @@ export default async function HomePage() {
 
                   {/* 3 Authentic Production Capability Stills */}
                   <div className="grid grid-cols-3 gap-2">
-                    <Link href="/our-work#series" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
+                    <Link href="/series" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
                       <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
                         <Image src={studioReelThumb} alt="Web Series" fill className="object-cover group-hover:scale-105 transition-transform" />
                       </div>
@@ -202,7 +220,7 @@ export default async function HomePage() {
                       <p className="text-[9px] text-zinc-400">Episodic Originals</p>
                     </Link>
 
-                    <Link href="/our-work#films" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
+                    <Link href="/films" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
                       <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
                         <Image src={filmThumb} alt="Short Films" fill className="object-cover group-hover:scale-105 transition-transform" />
                       </div>
@@ -449,7 +467,7 @@ export default async function HomePage() {
                 Our proven storytelling track record across original films, web series, and digital video productions.
               </p>
             </div>
-            <Link href="/our-work" className="btn-outline-gold px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap">
+            <Link href="/explore" className="btn-outline-gold px-4 py-2 rounded-lg text-xs font-medium whitespace-nowrap">
               View Complete Portfolio →
             </Link>
           </div>
@@ -538,5 +556,6 @@ export default async function HomePage() {
 
       <Footer />
     </main>
+    </>
   )
 }

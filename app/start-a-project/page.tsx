@@ -106,7 +106,7 @@ export default function StartAProjectPage() {
             </div>
             <p className="text-zinc-500 text-xs mb-8">A confirmation has been sent to your email address.</p>
             <div className="flex gap-3 justify-center">
-              <Link href="/our-work" className="btn-gold px-6 py-3 rounded-xl text-sm font-bold shadow-lg shadow-yellow-900/20">
+              <Link href="/explore" className="btn-gold px-6 py-3 rounded-xl text-sm font-bold shadow-lg shadow-yellow-900/20">
                 View Our Work
               </Link>
               <Link href="/" className="btn-outline-gold px-6 py-3 rounded-xl text-sm font-semibold">

@@ -27,7 +27,7 @@ const TABS = [
     ),
   },
   {
-    href: '/our-work',
+    href: '/explore',
     label: 'Our Work',
     icon: (active: boolean) => (
       <svg viewBox="0 0 24 24" fill={active ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={active ? 0 : 1.8} className="w-5 h-5">
