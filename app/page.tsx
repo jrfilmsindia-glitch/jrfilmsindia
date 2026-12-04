@@ -50,13 +50,16 @@ export default async function HomePage() {
 
   const videos: VideoItem[] = rawVideos || []
 
-  const patharakha = videos.find(v => v.title.toLowerCase().includes('patharakha') || v.series_name?.toLowerCase().includes('patharakha'))
-  const doghatTisari = videos.find(v => v.title.toLowerCase().includes('doghat') || v.category === 'films')
+  // Hero is pinned to video ID 21 (School Diaries)
+  const heroVideo = videos.find(v => v.id === 21)
+  const doghatTisari = videos.find(v => v.title.toLowerCase().includes('doghat') || (v.category === 'films' && v.id !== 21))
   const schoolGhost = videos.find(v => v.title.toLowerCase().includes('ghost') || v.series_name?.toLowerCase().includes('ghost'))
 
-  const heroBg = patharakha?.thumbnail_url || 'https://i.ytimg.com/vi/AyFAeuL9QRs/maxresdefault.jpg'
+  const heroBg = heroVideo?.thumbnail_url || 'https://i.ytimg.com/vi/Rw0nLdI4Li8/maxresdefault.jpg'
+  const heroTitle = heroVideo?.title || 'School Diaries'
+  const heroCategory = heroVideo?.category === 'films' ? 'Short Film' : 'Web Series'
   const filmThumb = doghatTisari?.thumbnail_url || 'https://i.ytimg.com/vi/ImVFkN6O9YI/maxresdefault.jpg'
-  const genreThumb = schoolGhost?.thumbnail_url || 'https://i.ytimg.com/vi/Rw0nLdI4Li8/maxresdefault.jpg'
+  const genreThumb = schoolGhost?.thumbnail_url || 'https://i.ytimg.com/vi/AyFAeuL9QRs/maxresdefault.jpg'
 
   const films = byCategory(videos, 'films')
   const seriesAll = byCategory(videos, 'series')
@@ -92,7 +95,7 @@ export default async function HomePage() {
         <div className="absolute inset-0">
           <Image
             src={heroBg}
-            alt="JR Films India — Featured Production"
+            alt={heroTitle}
             fill
             priority
             className="object-cover object-center"
@@ -107,6 +110,13 @@ export default async function HomePage() {
 
         {/* Hero content — anchored to bottom */}
         <div className="relative z-10 max-w-6xl mx-auto w-full px-6 md:px-10 pb-16 md:pb-24">
+          {/* Now showing badge — top right */}
+          <Link href="/watch/21" className="absolute top-0 right-10 hidden md:flex items-center gap-2 text-[11px] text-white/60 hover:text-white/90 transition-colors mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c] animate-pulse" />
+            <span className="uppercase tracking-[0.18em] font-medium">{heroCategory} · {heroTitle}</span>
+            <span className="ml-1">↗</span>
+          </Link>
+
           <div className="max-w-2xl">
             <p className="text-[11px] tracking-[0.25em] uppercase text-[#c9a84c] font-semibold mb-5">
               Film Production · Digital Media House · Mumbai
