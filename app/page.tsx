@@ -147,100 +147,121 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Business-Focused Studio Showcase (Film Production & Digital Media) */}
+            {/* Right Column: Featured Production Visual */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl p-1 bg-gradient-to-b from-[#c9a84c]/40 via-white/10 to-transparent shadow-2xl shadow-black/80">
-                <div className="bg-[#121216] rounded-[15px] p-4 md:p-5 border border-white/[0.06]">
-                  
-                  {/* Studio Header Bar */}
-                  <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/10">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#c9a84c] animate-pulse" />
-                      <span className="text-xs font-semibold text-white tracking-wide">
-                        JR Films Studio Showreel
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#dfc17b] bg-[#c9a84c]/10 border border-[#c9a84c]/30 px-2 py-0.5 rounded">
-                      Production House
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-black/80 border border-white/10 group">
+                {/* Main large image */}
+                <div className="relative aspect-[4/3] w-full bg-[#0d0d10]">
+                  <Image
+                    src={studioReelThumb}
+                    alt="JR Films India — Featured Production"
+                    fill
+                    priority
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  {/* Cinematic gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+
+                  {/* Top badge */}
+                  <div className="absolute top-4 left-4">
+                    <span className="inline-flex items-center gap-1.5 bg-black/70 backdrop-blur-sm text-[11px] font-semibold text-[#dfc17b] border border-[#c9a84c]/40 px-3 py-1.5 rounded-full">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c] animate-pulse" />
+                      Original Production
                     </span>
                   </div>
 
-                  {/* Main Cinematic Visual */}
-                  <div className="relative aspect-[16/9.5] w-full rounded-xl overflow-hidden border border-white/10 bg-[#0d0d10] mb-3 group">
-                    <Image
-                      src={studioReelThumb}
-                      alt="JR Films India Production Capabilities"
-                      fill
-                      priority
-                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
-
-                    {/* Studio capability tags overlay */}
-                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                      <span className="bg-black/75 backdrop-blur-md text-[10px] font-medium text-white px-2 py-0.5 rounded border border-white/15">
-                        Films &amp; Series
-                      </span>
-                      <span className="bg-black/75 backdrop-blur-md text-[10px] font-medium text-[#dfc17b] px-2 py-0.5 rounded border border-[#c9a84c]/30">
-                        Brand Campaigns
-                      </span>
-                    </div>
-
-                    {/* Center Action */}
-                    <Link
-                      href="/explore"
-                      className="absolute inset-0 flex items-center justify-center group/action"
-                      aria-label="Explore Our Work"
-                    >
-                      <div className="px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-[#c9a84c] flex items-center gap-2 group-hover/action:scale-105 group-hover/action:bg-[#c9a84c] transition-all">
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-[#dfc17b] group-hover/action:text-black transition-colors">
-                          <path d="M8 5v14l11-7z"/>
+                  {/* Bottom info */}
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <p className="text-[10px] uppercase tracking-widest text-[#c9a84c] font-semibold mb-1">Featured Work</p>
+                    <h3 className="text-white text-lg font-bold mb-3 leading-tight">
+                      Patharakha<br />
+                      <span className="text-zinc-400 text-sm font-normal">Web Series · Marathi Drama</span>
+                    </h3>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href="/explore"
+                        className="btn-gold text-xs font-semibold px-5 py-2.5 rounded-lg inline-flex items-center gap-2"
+                      >
+                        View Our Work
+                        <svg viewBox="0 0 16 16" fill="currentColor" className="w-3 h-3">
+                          <path fillRule="evenodd" d="M6.22 4.22a.75.75 0 011.06 0l3.25 3.25a.75.75 0 010 1.06l-3.25 3.25a.75.75 0 01-1.06-1.06L9.19 8 6.22 5.03a.75.75 0 010-1.06z" clipRule="evenodd"/>
                         </svg>
-                        <span className="text-xs font-semibold text-white group-hover/action:text-black transition-colors">
-                          Explore Studio Portfolio
-                        </span>
-                      </div>
-                    </Link>
-
-                    {/* Bottom Metadata bar */}
-                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-zinc-300">
-                      <span>Script · Production · Distribution</span>
-                      <span className="text-[#dfc17b] font-mono">In-House Direction</span>
+                      </Link>
+                      <Link href="/start-a-project" className="text-xs text-zinc-400 hover:text-white transition-colors font-medium">
+                        Start a Project →
+                      </Link>
                     </div>
                   </div>
+                </div>
 
-                  {/* 3 Authentic Production Capability Stills */}
-                  <div className="grid grid-cols-3 gap-2">
-                    <Link href="/series" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
-                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
-                        <Image src={studioReelThumb} alt="Web Series" fill className="object-cover group-hover:scale-105 transition-transform" />
-                      </div>
-                      <p className="text-[10px] font-medium text-white truncate">Web Series</p>
-                      <p className="text-[9px] text-zinc-400">Episodic Originals</p>
-                    </Link>
-
-                    <Link href="/films" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
-                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
-                        <Image src={filmThumb} alt="Short Films" fill className="object-cover group-hover:scale-105 transition-transform" />
-                      </div>
-                      <p className="text-[10px] font-medium text-white truncate">Films</p>
-                      <p className="text-[9px] text-zinc-400">Shorts &amp; Drama</p>
-                    </Link>
-
-                    <Link href="/brand-collaborations" className="group block bg-black/40 rounded-lg p-1.5 border border-white/5 hover:border-[#c9a84c]/50 transition-colors">
-                      <div className="relative aspect-video rounded overflow-hidden mb-1.5 bg-zinc-900">
-                        <Image src={genreThumb} alt="Brand Collaborations" fill className="object-cover group-hover:scale-105 transition-transform" />
-                      </div>
-                      <p className="text-[10px] font-medium text-[#dfc17b] truncate">Brand Collabs</p>
-                      <p className="text-[9px] text-zinc-400">Digital Reach</p>
-                    </Link>
-                  </div>
-
+                {/* 3 service tags below */}
+                <div className="bg-[#111113] border-t border-white/[0.06] grid grid-cols-3 divide-x divide-white/[0.06]">
+                  {[
+                    { label: 'Brand Films', sub: 'Commercials & TVCs' },
+                    { label: 'Web Series', sub: 'Drama & Thriller' },
+                    { label: 'Music Videos', sub: 'Artists & Labels' },
+                  ].map(item => (
+                    <div key={item.label} className="px-4 py-3 text-center">
+                      <p className="text-white text-[11px] font-semibold">{item.label}</p>
+                      <p className="text-zinc-500 text-[10px] mt-0.5">{item.sub}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST STRIP: Founder + Key Credentials ── */}
+      <section className="bg-[#0e0e11] border-y border-white/[0.06] py-5">
+        <div className="max-w-6xl mx-auto px-6 md:px-10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+            {/* Founder */}
+            <div className="flex items-center gap-3">
+              <Image
+                src="/team-ashwini.jpg"
+                alt="Janhavi Rai — Founder, JR Films India"
+                width={44}
+                height={44}
+                className="rounded-full object-cover border-2 border-[#c9a84c]/40"
+              />
+              <div>
+                <p className="text-white text-sm font-semibold">Janhavi Rai</p>
+                <p className="text-zinc-500 text-xs">Founder & Director, JR Films India</p>
+              </div>
+            </div>
+            {/* Divider */}
+            <div className="hidden sm:block w-px h-8 bg-white/10" />
+            {/* Credentials */}
+            <div className="flex flex-wrap items-center gap-4 md:gap-6 text-center sm:text-left">
+              {[
+                { n: '580K+', label: 'Platform Followers' },
+                { n: '50+', label: 'Productions' },
+                { n: '2023', label: 'Est. Mumbai' },
+                { n: 'Women-led', label: 'Studio' },
+              ].map(c => (
+                <div key={c.label}>
+                  <p className="text-[#c9a84c] text-sm font-bold">{c.n}</p>
+                  <p className="text-zinc-500 text-[11px]">{c.label}</p>
+                </div>
+              ))}
+            </div>
+            {/* CTA */}
+            <a
+              href="https://wa.me/918329270539?text=Hi%20JR%20Films%2C%20I%27d%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bc5a] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-all shrink-0"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              WhatsApp Us
+            </a>
           </div>
         </div>
       </section>
