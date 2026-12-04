@@ -12,6 +12,15 @@ const supabase = createClient(
 )
 export const revalidate = 60
 
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.jrfilmsindia.com' },
+    { '@type': 'ListItem', position: 2, name: 'Music Videos', item: 'https://www.jrfilmsindia.com/music' },
+  ],
+}
+
 export default async function MusicPage() {
   const { data: videos } = await supabase
     .from('videos')
@@ -21,6 +30,8 @@ export default async function MusicPage() {
     .order('created_at', { ascending: false })
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
       <Navbar />
       <div className="pt-20 px-4 md:px-10 pb-12">
@@ -45,5 +56,6 @@ export default async function MusicPage() {
       </div>
       <Footer />
     </main>
+    </>
   )
 }

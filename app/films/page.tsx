@@ -16,6 +16,15 @@ const supabase = createClient(
   process.env.SUPABASE_SECRET_KEY as string
 )
 
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.jrfilmsindia.com' },
+    { '@type': 'ListItem', position: 2, name: 'Films', item: 'https://www.jrfilmsindia.com/films' },
+  ],
+}
+
 export default async function FilmsPage() {
   const { data } = await supabase
     .from('videos')
@@ -27,6 +36,8 @@ export default async function FilmsPage() {
   const videos = data || []
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     <main className="min-h-screen bg-[#0a0a0f] pb-mobile-nav">
       <Navbar />
 
@@ -61,6 +72,7 @@ export default async function FilmsPage() {
 
       <Footer />
     </main>
+    </>
   )
 }
 
