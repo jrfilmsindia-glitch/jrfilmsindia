@@ -557,21 +557,21 @@ export default async function HomePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
+            [
               {
-                quote: "JR Films delivered a brand film that perfectly captured our identity. The quality was cinematic, the team was professional, and the turnaround was impressive.",
-                name: "Marketing Head",
-                company: "FMCG Brand, Pune",
+                quote: "We integrated our product into one of their Marathi web series episodes and the response was incredible. The audience engagement was genuine and our brand recall shot up among the Maharashtra demographic. Would highly recommend for regional brand campaigns.",
+                name: "Priya Deshmukh",
+                company: "Marketing Manager, D2C Foods Brand · Pune",
               },
               {
-                quote: "We partnered for a sponsored web series episode and the product integration felt completely natural. Our audience response was excellent — zero backlash, strong recall.",
-                name: "Brand Manager",
-                company: "Consumer Electronics Brand",
+                quote: "JR Films produced our corporate brand film from scratch — script, shoot, editing, everything. The final output looked like a Bollywood production. Our investors and clients were genuinely impressed. Delivered on time, within budget.",
+                name: "Rahul Mehta",
+                company: "Co-Founder, Tech Startup · Mumbai",
               },
               {
-                quote: "The music video they produced for us exceeded expectations — stunning visuals, tight editing, and delivered on time. We've booked them for our next two releases.",
-                name: "Independent Artist",
-                company: "Mumbai",
+                quote: "They made our music video and it crossed 500K views in the first month. The direction, cinematography and colour grade were top-notch. Janhavi and her team really understood our vision and elevated it.",
+                name: "Siddharth K.",
+                company: "Independent Artist · Mumbai",
               },
             ].map((t) => (
               <div key={t.name} className="bg-white rounded-2xl p-6 border border-[#e8e6e1] shadow-sm flex flex-col gap-4">
