@@ -36,7 +36,7 @@ export default function Navbar() {
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled || menuOpen
           ? 'glass-nav'
-          : 'bg-gradient-to-b from-[#f5f1ea]/90 via-[#f5f1ea]/40 to-transparent'
+          : 'bg-transparent'
       }`}>
         <div className="flex items-center h-16 md:h-18 px-5 md:px-10 gap-6">
 
@@ -60,8 +60,8 @@ export default function Navbar() {
                 href={href}
                 className={`px-3 py-2 rounded-md text-[13px] font-medium transition-colors duration-150 whitespace-nowrap ${
                   isActive(href, exact)
-                    ? 'text-[#9e7f2b] font-semibold'
-                    : 'text-zinc-600 hover:text-zinc-900'
+                    ? 'text-[#c9a84c] font-semibold'
+                    : scrolled ? 'text-zinc-600 hover:text-zinc-900' : 'text-white/80 hover:text-white'
                 }`}
               >
                 {label}
