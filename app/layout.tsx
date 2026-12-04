@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Outfit } from "next/font/google"
 import MobileNav from "@/components/layout/MobileNav"
+import WhatsAppButton from "@/components/WhatsAppButton"
 import "./globals.css"
 
 const outfit = Outfit({
@@ -65,6 +66,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         {children}
         <MobileNav />
+        <WhatsAppButton />
       </body>
     </html>
   )

@@ -96,6 +96,12 @@ export default function Footer() {
                     jrftunetalkies@gmail.com
                   </a>
                 </li>
+                <li>
+                  <p className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-1">Phone / WhatsApp</p>
+                  <a href="tel:+918329270539" className="text-zinc-400 text-sm hover:text-[#c9a84c] transition-colors duration-150">
+                    +91 83292 70539
+                  </a>
+                </li>
                 <li className="text-zinc-600 text-sm">Mumbai, India</li>
               </ul>
               <Link
